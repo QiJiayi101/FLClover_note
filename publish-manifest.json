@@ -219,12 +219,6 @@
       "title": "常量"
     },
     {
-      "source": "OS/0. 课程要求.md",
-      "target": "OS/0._课程要求.md",
-      "course": "OS",
-      "title": "0. 课程要求"
-    },
-    {
       "source": "OS/1. introduction.md",
       "target": "OS/1._introduction.md",
       "course": "OS",

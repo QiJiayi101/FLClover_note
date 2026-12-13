@@ -16,7 +16,7 @@ python -m pip install -r requirements.txt
 python -m mkdocs serve
 ```
 
-构建前自动同步当前批准的 52 篇笔记、实际引用的图片和七类课程概览。需要只同步、不启动网站时：
+构建前自动同步发布清单中批准的笔记、实际引用的图片和七类课程概览。需要只同步、不启动网站时：
 
 ```powershell
 python scripts/sync_notes.py

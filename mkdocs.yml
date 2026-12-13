@@ -103,7 +103,6 @@ nav:
   - 常量: Cpp/常量.md
 - OS:
   - OS/index.md
-  - 0. 课程要求: OS/0._课程要求.md
   - 1. introduction: OS/1._introduction.md
   - Chapter 2: OS/Chapter_2.md
   - Chapter 3: OS/Chapter_3.md
