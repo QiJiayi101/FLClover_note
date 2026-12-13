@@ -1,0 +1,3628 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://qijiayi101.github.io/FLClover_note/CN/Chapter_3/">
+      
+      
+        <link rel="prev" href="../Chapter_2/">
+      
+      
+        <link rel="next" href="../Chapter_4/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Chapter 3 - QiJiayi 的课程笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-data-link-layer" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="QiJiayi 的课程笔记" class="md-header__button md-logo" aria-label="QiJiayi 的课程笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            QiJiayi 的课程笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/QiJiayi101/FLClover_note" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    QiJiayi101/FLClover_note
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="QiJiayi 的课程笔记" class="md-nav__button md-logo" aria-label="QiJiayi 的课程笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    QiJiayi 的课程笔记
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/QiJiayi101/FLClover_note" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    QiJiayi101/FLClover_note
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ADS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_1_AVL_and_Splay_Tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 1 AVL and Splay Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_2_Red-Black_and_B%2BTree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 2 Red-Black and B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_3_%E5%80%92%E6%8E%92%E7%B4%A2%E5%BC%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 3 倒排索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_4_%E5%B7%A6%E5%8A%BF%E5%A0%86%E5%92%8C%E6%96%9C%E5%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 4 左势堆和斜堆
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_5_Binomial_Queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 5 Binomial Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_6_Backtracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 6 Backtracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_7_Divide_and_Conquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 7 Divide and Conquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_8_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 8 Dynamic Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_9_Greedy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 9 Greedy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_10_NP-completement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 10 NP-completement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_11_%E8%BF%91%E4%BC%BC%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 11 近似算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_12_Local_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 12 Local Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_13_%E9%9A%8F%E6%9C%BA%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 13 随机算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_14_%E5%B9%B6%E8%A1%8C%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 14 并行算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_15_%E5%A4%96%E9%83%A8%E6%8E%92%E5%BA%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 15 外部排序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机系统原理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机系统原理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_1_%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%8A%BD%E8%B1%A1%E4%BB%A5%E5%8F%8A%E7%9B%B8%E5%85%B3%E6%8A%80%E6%9C%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 1 计算机抽象以及相关技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_2_Instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 2 Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_3_Arithmetic_for_Computers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 3 Arithmetic for Computers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_4_Processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 4 Processor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_5_%E5%BC%80%E5%8F%91%E5%AD%98%E5%82%A8%E5%99%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 5 开发存储器层次结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_6_%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 6 输入输出系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CN
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-data-link-layer-design-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Data Link Layer Design Issues 链路层设计问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Data Link Layer Design Issues 链路层设计问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-services-provided-to-the-network-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Services Provided to the Network Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-framing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Framing 成帧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-error-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Error Control 差错控制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-flow-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Flow Control 流量控制
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-error-detection-and-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Error Detection and Correction 差错检测与纠正
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Error Detection and Correction 差错检测与纠正">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-hamming-distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Hamming Distance 汉明距离
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-error-correcting-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Error-Correcting Codes 纠错码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Error-Correcting Codes 纠错码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#221-hamming-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 Hamming Code 汉明码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#222-convolutional-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2 Convolutional Code 卷积码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#223-reed-solomon-ldpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        * 2.2.3 Reed-Solomon 与 LDPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-detection-vs-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Detection vs. Correction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-error-detecting-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Error-Detecting Codes 检错码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Error-Detecting Codes 检错码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#241-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1 Parity 奇偶校验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#242-checksum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 Checksum 校验和
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#243-crc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.3 CRC 循环冗余校验
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-elementary-data-link-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Elementary Data Link Protocols 基本链路层协议
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Elementary Data Link Protocols 基本链路层协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-protocol-1utopian-simplex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Protocol 1：Utopian Simplex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-protocol-2simplex-stop-and-wait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Protocol 2：Simplex Stop-and-Wait
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-protocol-3noisy-channel-stop-and-wait-arq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Protocol 3：Noisy-channel Stop-and-Wait ARQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-protocol-4one-bit-sliding-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Protocol 4：One-bit Sliding Window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-stop-and-wait-utlization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Stop-and-Wait 利用率 (Utlization)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sliding-window-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sliding Window Protocols 滑动窗口协议
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sliding Window Protocols 滑动窗口协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-cumulative-acknowledgement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Cumulative Acknowledgement 累积确认
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-protocol-5-go-back-n-arq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Protocol 5: Go-Back-N ARQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-protocol-6-selective-repeat-arq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Protocol 6: Selective Repeat ARQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-example-data-link-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Example Data Link Protocols 链路层协议示例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Example Data Link Protocols 链路层协议示例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-ppp-over-sonet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 PPP over SONET
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-adsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 ADSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chapter_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Cpp/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cpp
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cpp
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/C%2B%2B%E7%AC%94%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%92%B8%E9%B1%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    咸鱼
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基本语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%B8%B8%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../OS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/0._%E8%AF%BE%E7%A8%8B%E8%A6%81%E6%B1%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 课程要求
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/1._introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../DS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库系统 DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据库系统 DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/1._%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 数据库介绍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/2._Relational_Model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Relational Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/3._Introduction_to_SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Introduction to SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/4._Intermediate_SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Intermediate SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/6._Entity-Relationship_Model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Entity-Relationship Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/7._Relational_Database_Design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Relational Database Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/12._%E7%89%A9%E7%90%86%E5%AD%98%E5%82%A8%E7%B3%BB%E7%BB%9F%2613._%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E7%BB%93%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 物理存储系统&amp;13. 数据存储结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/14._%E7%B4%A2%E5%BC%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/15._%E6%9F%A5%E8%AF%A2%E8%BF%87%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 查询过程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/16._%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. 查询优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/17._%E4%BA%8B%E5%8A%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 事务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/18._%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 并发控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DS/19._%E6%81%A2%E5%A4%8D%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 恢复系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E5%9B%BE%E5%83%8F%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图像信息处理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    图像信息处理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%9B%BE%E5%83%8F%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86/dip_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dip_note
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-data-link-layer-design-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Data Link Layer Design Issues 链路层设计问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Data Link Layer Design Issues 链路层设计问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-services-provided-to-the-network-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Services Provided to the Network Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-framing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Framing 成帧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-error-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Error Control 差错控制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-flow-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Flow Control 流量控制
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-error-detection-and-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Error Detection and Correction 差错检测与纠正
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Error Detection and Correction 差错检测与纠正">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-hamming-distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Hamming Distance 汉明距离
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-error-correcting-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Error-Correcting Codes 纠错码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Error-Correcting Codes 纠错码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#221-hamming-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 Hamming Code 汉明码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#222-convolutional-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2 Convolutional Code 卷积码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#223-reed-solomon-ldpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        * 2.2.3 Reed-Solomon 与 LDPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-detection-vs-correction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Detection vs. Correction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-error-detecting-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Error-Detecting Codes 检错码
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Error-Detecting Codes 检错码">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#241-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1 Parity 奇偶校验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#242-checksum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 Checksum 校验和
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#243-crc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.3 CRC 循环冗余校验
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-elementary-data-link-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Elementary Data Link Protocols 基本链路层协议
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Elementary Data Link Protocols 基本链路层协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-protocol-1utopian-simplex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Protocol 1：Utopian Simplex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-protocol-2simplex-stop-and-wait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Protocol 2：Simplex Stop-and-Wait
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-protocol-3noisy-channel-stop-and-wait-arq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Protocol 3：Noisy-channel Stop-and-Wait ARQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-protocol-4one-bit-sliding-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Protocol 4：One-bit Sliding Window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-stop-and-wait-utlization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Stop-and-Wait 利用率 (Utlization)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sliding-window-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sliding Window Protocols 滑动窗口协议
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sliding Window Protocols 滑动窗口协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-cumulative-acknowledgement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Cumulative Acknowledgement 累积确认
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-protocol-5-go-back-n-arq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Protocol 5: Go-Back-N ARQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-protocol-6-selective-repeat-arq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Protocol 6: Selective Repeat ARQ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-example-data-link-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Example Data Link Protocols 链路层协议示例
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Example Data Link Protocols 链路层协议示例">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-ppp-over-sonet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 PPP over SONET
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-adsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 ADSL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="the-data-link-layer">The Data Link Layer 数据链路层</h1>
+<p>数据链路层（Data Link Layer）将物理层提供的原始 bit 流组织成帧（frame），在一条链路上提供更可靠、可控的数据传输服务。核心问题是：服务模型、成帧、差错控制和流量控制。</p>
+<div class="highlight"><pre><span></span><code>title: Summary
+style: nestedList
+minLevel: 2
+maxLevel: 3
+</code></pre></div>
+<h2 id="1-data-link-layer-design-issues">1. Data Link Layer Design Issues 链路层设计问题</h2>
+<p>链路层的主要功能：</p>
+<ul>
+<li>向<strong>网络层</strong>提供清晰定义的服务接口。</li>
+<li>处理传输错误。</li>
+<li>调节数据流，避免快速发送方淹没慢速接收方。</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/cd8697a3c333beb23ba3b3de.png" data-desc-position="bottom"><img alt="" src="../../assets/cd8697a3c333beb23ba3b3de.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/d16ed994c786a634e9957dff.png" data-desc-position="bottom"><img alt="" src="../../assets/d16ed994c786a634e9957dff.png"></a>
+网络层看到的是主机之间的逻辑通信；实际通信则由相邻节点的物理层和链路层逐跳完成。</p>
+<h3 id="11-services-provided-to-the-network-layer">1.1 Services Provided to the Network Layer</h3>
+<table>
+<thead>
+<tr>
+<th>服务类型</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unacknowledged connectionless，无确认无连接服务</td>
+<td>不建立连接；发送后不确认，也不在链路层恢复丢帧</td>
+<td>误码率很低或实时业务，例如 Ethernet</td>
+</tr>
+<tr>
+<td>Acknowledged connectionless，有确认无连接服务</td>
+<td>不建立连接；每一帧均确认</td>
+<td>不可靠链路，例如 WiFi</td>
+</tr>
+<tr>
+<td>Acknowledged connection-oriented，有确认面向连接服务</td>
+<td>先建连接；帧编号并确认</td>
+<td>保证每帧仅接收一次且保持顺序</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-framing">1.2 Framing 成帧</h3>
+<p>物理层提供的 bit 流不保证无差错, 链路层负责校验错误</p>
+<ul>
+<li>链路层将它切分为离散的 <strong>frame，帧</strong>，并为每帧计算校验信息</li>
+<li>接收端重新计算校验值，据此接受、丢弃或处理差错。</li>
+</ul>
+<p>常见成帧方法：</p>
+<ol>
+<li><strong>Byte count，字节计数</strong>：在帧头写入帧长度。长度字段一旦损坏就会失去同步，因此需要额外恢复机制。
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/1d4ed820d5de9d1c02ba258f.png" data-desc-position="bottom"><img alt="" src="../../assets/1d4ed820d5de9d1c02ba258f.png"></a></li>
+<li><strong>Flag bytes with byte stuffing，字节填充</strong>：以特殊 flag 字节分隔帧；若数据中出现 flag 或 ESC，则在其前插入 ESC。
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/9c5d15c8b8f48768b62a870d.png" data-desc-position="bottom"><img alt="" src="../../assets/9c5d15c8b8f48768b62a870d.png"></a></li>
+<li><strong>Flag bits with bit stuffing，比特填充</strong>：例如 flag 为 <code>01111110</code>。发送端在帧内每遇到连续 5 个 <code>1</code> 就插入 <code>0</code>；接收端看到连续 5 个 <code>1</code> 后删除紧随的 <code>0</code>。</li>
+<li><strong>Physical-layer coding violation，物理层编码违例</strong>：把正常数据不会使用的电平组合当成帧边界。例如 Manchester 编码中，<code>高-高</code>、<code>低-低</code>可用作分隔符。</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">示例</p>
+<div class="highlight"><pre><span></span><code>例如某种物理层编码规定: `1` 用高电平表示, `0`用低电平表示; 但如果采用一种编码方式, 规定每个bit都必须发生一次点平跳变, 那么 **没有发生变化的信号模式就属于非法编码**
+</code></pre></div>
+</div>
+<p>实际协议常将字节计数与边界标志结合，并同时检查 checksum</p>
+<h3 id="13-error-control">1.3 Error Control 差错控制</h3>
+<p>目标是可靠交付：帧不损坏、按序到达。</p>
+<ul>
+<li>接收方通过 <strong>ACK，正确认</strong> 或 <strong>NAK，否认</strong> 提供反馈。</li>
+<li>发送方设置 <strong>timeout timer，超时定时器</strong>；未及时获得确认时重传。</li>
+<li>通过帧编号区分新帧和重传帧，避免重复交付。</li>
+</ul>
+<h3 id="14-flow-control">1.4 Flow Control 流量控制</h3>
+<p>当发送方系统性地快于接收方时，需要限制发送速度。协议必须规定发送方何时可发送下一帧。</p>
+<ul>
+<li><strong>Feedback-based flow control，基于反馈</strong>：接收方显式告知发送方还能接收多少数据或允许继续发送。</li>
+<li><strong>Rate-based flow control，基于速率</strong>：协议内建速率限制，不依赖接收方即时反馈。</li>
+</ul>
+<h2 id="2-error-detection-and-correction">2. Error Detection and Correction 差错检测与纠正</h2>
+<p>传输错误长期存在，尤其发生在 PSTN 的本地回路和无线通信中。错误可分为：</p>
+<ul>
+<li><strong>isolated error，孤立错误</strong>：零星 bit 出错。</li>
+<li><strong>burst error，突发错误</strong>：一段连续范围内发生错误。</li>
+</ul>
+<p>基本思路是在数据外增加冗余信息，以便检测或纠正错误。</p>
+<h3 id="21-hamming-distance">2.1 Hamming Distance 汉明距离</h3>
+<div class="admonition info">
+<p class="admonition-title">码字与码</p>
+<p><strong>码字(Codeword):</strong> 原始数据编码后形成的比特序列, 包含数据位和冗余位
+<strong>码(code)</strong>: 在某种编码规则下, 所有合法码字的集合 </p>
+</div>
+<p>若消息有 <code>m</code> 个数据 bit，编码后为 <code>n=m+r</code> bit 的 codeword，其中 <code>r</code> 是校验 bit。</p>
+<ul>
+<li>两个码字的 <strong>Hamming distance</strong> 是它们对应 bit 不同的位置数。</li>
+<li>
+<p>一个码的汉明距离是任意两个合法码字之间的最小距离。
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/543b5158b00edad5b958fb5b.png" data-desc-position="bottom"><img alt="" src="../../assets/543b5158b00edad5b958fb5b.png"></a>
+规则：</p>
+</li>
+<li>
+<p><strong>检测 <code>d</code> 个 bit 错误，需要最小汉明距离 <code>d+1</code></strong>: 若检测不出来, 则可以知道该codeword变成了另一个codeword, 所以只发生<code>d</code>个error时, 无法变成另一个codeword, 就可以检测出来了</p>
+</li>
+<li><strong>纠正 <code>d</code> 个 bit 错误，需要最小汉明距离 <code>2d+1</code></strong>: 由于纠正的原理是, 找到离出错的codeword最近的合法codeword, 所以只要出错之后仍然离该codeword最近, 即可纠正</li>
+</ul>
+<p>接收端检测时判断收到的码字是否合法；纠错时选择距离收到码字最近的合法码字。能否正确纠正取决于实际错误数量没有超过设计能力。</p>
+<h3 id="22-error-correcting-codes">2.2 Error-Correcting Codes 纠错码</h3>
+<p>为了纠正全部单 bit 错误，需满足：</p>
+<p>对于某个<code>codeword</code>, 发生单bit错误时, 需要的编码模式个数为: <span class="arithmatex">\(n = m + r\)</span>, 加上原本正确的<code>codeword</code>, 需要的编码模式个数为<code>n + 1 = m + r + 1</code></p>
+<p>对于全部<span class="arithmatex">\(2^m\)</span>个<code>codeword</code>来说, 共需要<span class="arithmatex">\(2^m \times (n + 1)\)</span> 种编码模式, 为了容纳这些编码模式, 需要让<span class="arithmatex">\(2^m \times (n + 1) &lt;= 2^n\)</span>, 最后化简得到</p>
+<div class="arithmatex">\[
+m+r+1 ≤ 2^r
+\]</div>
+<p>它给出了所需校验 bit 数 <code>r</code> 的下界</p>
+<div class="admonition tip">
+<p class="admonition-title">两种限制的联系</p>
+<p><strong>与Hamming Code限制的联系</strong>(个人理解): 在设计一个具体的纠错模式的过程中, 需要明确两个事情:</p>
+<div class="highlight"><pre><span></span><code>1. 需要用多少个冗余位来进行纠错
+2. 具体怎么去设计冗余位怎么填入
+</code></pre></div>
+<p>该限制说明了需要多少位去进行纠错; 而Hamming Code的限制中, 则限制了在填入冗余位时, 不能让两个 valid codeword 之间的海明距离过近, 否则即使用再多冗余位, 也可能发生无法进行纠错的情况</p>
+</div>
+<ul>
+<li><strong>block code，分组码</strong>：校验 bit 仅由当前 <code>m</code> 个数据 bit 计算。</li>
+<li><strong>systematic code，系统码</strong>：原数据 bit 直接随校验 bit 一起发送。</li>
+<li><strong>linear code，线性码</strong>：校验 bit 是数据 bit 的线性函数。</li>
+<li><strong>code rate，码率</strong>：<code>m/n</code>，表示有效信息在码字中的比例。</li>
+</ul>
+<h4 id="221-hamming-code">2.2.1 Hamming Code 汉明码</h4>
+<p>发送端：</p>
+<ul>
+<li>将码字位置从左至右编号为 1、2、3、…</li>
+<li>位置为 2 的幂（1、2、4、8、…）的 bit 放校验位。</li>
+<li>其余位置放数据位。</li>
+<li>每个校验位让它所覆盖的一组 bit 满足偶校验或奇校验。</li>
+</ul>
+<p>位置 <code>k</code> 的数据位参与哪些校验，取决于 <code>k</code> 的二进制分解。例如 <code>11=1+2+8</code>，所以位置 11 被校验位 1、2、8 覆盖。</p>
+<p>接收端逐个检查校验位；发生校验错误的校验位编号之和称为 <strong>syndrome，伴随式</strong>，恰好给出错误 bit 的位置。若和为 0，则码字合法。</p>
+<h4 id="222-convolutional-code">2.2.2 Convolutional Code 卷积码</h4>
+<p>卷积编码器逐位处理输入，输出不仅依赖当前输入，也依赖此前输入，因此具有“记忆”。它通常由：</p>
+<ul>
+<li>编码率 <code>m/n</code>；</li>
+<li><strong>constraint length，约束长度</strong>（与寄存器数相关）</li>
+</ul>
+<p>来描述。</p>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/1efe5230ea8f756ea7e1546d.png" data-desc-position="bottom"><img alt="" src="../../assets/1efe5230ea8f756ea7e1546d.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/bcfa53d51361263b9847c1d6.png" data-desc-position="bottom"><img alt="" src="../../assets/bcfa53d51361263b9847c1d6.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/52539ba0f3d95a17fa415a86.png" data-desc-position="bottom"><img alt="" src="../../assets/52539ba0f3d95a17fa415a86.png"></a></p>
+<h4 id="223-reed-solomon-ldpc">* 2.2.3 Reed-Solomon 与 LDPC</h4>
+<ul>
+<li><strong>Reed-Solomon（RS）码</strong>对突发错误尤其有效。<code>RS(N,K,m)</code> 中，<code>N</code> 是块内总符号数，<code>K</code> 是有效符号数，<code>m</code> 是符号 bit 数。未知错误最多可纠正 <code>(N-K)/2</code> 个；若错误位置已知（erasure，擦除），最多可纠正 <code>N-K</code> 个。</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">擦除</p>
+<p><strong>擦除</strong>: 例如, 物理层接收一个模拟信号, 但是该信号与预期信号相差很大, 无法可靠判断它究竟是 0 还是 1, 则标记为该bit丢失</p>
+</div>
+<ul>
+<li><strong>LDPC（低密度奇偶校验码)</strong> 是一类线性分组码，校验矩阵中 1 的密度低。译码算法可迭代逼近合法码字，适合大块数据，纠错性能优异</li>
+</ul>
+<h3 id="23-detection-vs-correction">2.3 Detection vs. Correction</h3>
+<p><strong>纠错</strong>通常比<strong>检错 + 重传</strong>代价更高。对于低误码率信道，发送少量检错位、发现错误后重传，往往比给每个分组加入大量纠错位更经济。</p>
+<h3 id="24-error-detecting-codes">2.4 Error-Detecting Codes 检错码</h3>
+<h4 id="241-parity">2.4.1 Parity 奇偶校验</h4>
+<p><strong>单 bit 错误:</strong> 附加一个 parity bit 可检测。</p>
+<p><strong>多bit错误</strong>: 通过 <strong>interleaving，交织</strong>改变校验位覆盖的数据顺序，也可增强对突发错误的发现能力</p>
+<p>按行发, 按列进行奇偶校验
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/3932bdbc0f08fe854e0061cc.png" data-desc-position="bottom"><img alt="" src="../../assets/3932bdbc0f08fe854e0061cc.png"></a></p>
+<h4 id="242-checksum">2.4.2 Checksum 校验和</h4>
+<p>将数据视作 <code>N-bit words</code>, 把这些word相加, 根据计算结果生成 N 位校验信息</p>
+<ul>
+<li>相较于奇偶检验, 可以提升 detection 能力</li>
+<li>但是更容易受某些系统错误的影响, 比如增加额外的 0 </li>
+</ul>
+<h4 id="243-crc">2.4.3 CRC 循环冗余校验</h4>
+<p>CRC 将 bit 串视为系数仅为 0/1 的多项式。例如 <code>110001</code> 表示 <span class="arithmatex">\(x^5+x^4+x^0\)</span>。加减法均等价于 XOR，不产生进位或借位</p>
+<p><strong>发送方通过添加校验位，让最终发送的数据能够被一个事先约定的多项式整除；接收方利用相同的多项式进行除法，如果出现余数，就说明检测到了传输错误</strong></p>
+<ul>
+<li>发送与接收方约定生成多项式 <span class="arithmatex">\(G(x)\)</span></li>
+<li><span class="arithmatex">\(M(x)\)</span> : 原始数据对应的多项式</li>
+<li>
+<p><span class="arithmatex">\(T(x)\)</span>: 添加CRC校验位后, 最终发送的 codeword 对应的多项式</p>
+</li>
+<li>
+<p>设 <code>r</code> 为 <code>G(x)</code> 的degree(最高次)，将消息 <code>M(x)</code> 左移 <code>r</code> 位，即补 <code>r</code> 个 0, 即为<span class="arithmatex">\(M(x) \times x^r\)</span></p>
+</li>
+<li>用模 2 除法计算 <code>M(x)x^r / G(x)</code> 的余数</li>
+<li>用 XOR 将余数加回，得到可被 <code>G(x)</code> 整除的发送帧 <code>T(x)</code></li>
+<li>接收方以 <code>G(x)</code> 除收到帧；余数非 0 则检测到错误</li>
+</ul>
+<p>若传输错误为 <code>E(x)</code>，接收端实际上收到 <code>T(x)+E(x)</code> (<span class="arithmatex">\(E(x)\)</span> 是错误叠加的多项式)
+- 当一位发生错误时, 可以视为 <span class="arithmatex">\(E(x)\)</span> 中对应位为 1
+- 单个突发错误的特征是, 以一个初始的1开始, 接着是0和1的混合, 最后以一个1结束, 其余位都是0</p>
+<p>只有 <code>E(x)</code> 恰好包含 <code>G(x)</code> 因子时才可能漏检
+只要 <code>G(x)</code> 含多个项，CRC 可检测所有单 bit 错误
+对于双 bit 错误, 若<span class="arithmatex">\(E(x) = x^i + x^j = x^j(x^{i-j} + 1)\)</span>, 只要<span class="arithmatex">\(G(x)\)</span> 不能整除 <span class="arithmatex">\(x^{i-j} - 1\)</span>, 那么就可以检测出这个双 bit 错误</p>
+<div class="admonition tip">
+<p class="admonition-title">CRC 使用模二运算</p>
+<p>由于CRC将二进制数据视为多项式, 所以在除法过程中要用 <strong>模二加减法</strong>!!! (即加法不产生进位, 减法不产生借位, 效果等同于 XOR)</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/0ebeece3bcda7e95e23e1363.png" data-desc-position="bottom"><img alt="" src="../../assets/0ebeece3bcda7e95e23e1363.png"></a></p>
+<h2 id="3-elementary-data-link-protocols">3. Elementary Data Link Protocols 基本链路层协议</h2>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/a5856bf9ce6b349418bfbbe7.png" data-desc-position="bottom"><img alt="" src="../../assets/a5856bf9ce6b349418bfbbe7.png"></a></p>
+<p>假设:
+- 物理层 数据链路层 网络层 是独立的进程, 通过 passing messages 进行交流
+- 机器 A 想要通过 可靠的 面向连接的 服务, 向机器B发送长数据流
+- 机器不会毁坏</p>
+<p>发送 frame:
+- 从网络层接收 packet
+- 将 packet 封装到一个 frame中
+- 将其发送到另一个机器的 数据链路层</p>
+<p>接收 frame:
+- receiver 调用 <code>wait_for_event</code>
+- frame 到达, HW计算 checksum
+- 若通过, 计算 header 中的 control information
+- all right -&gt; 将 packet 传递给网络层
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/50f2a1cca88a404defcbccd7.png" data-desc-position="bottom"><img alt="" src="../../assets/50f2a1cca88a404defcbccd7.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/8ec8cf37d561ceab1873c887.png" data-desc-position="bottom"><img alt="" src="../../assets/8ec8cf37d561ceab1873c887.png"></a></p>
+<h3 id="31-protocol-1utopian-simplex">3.1 Protocol 1：Utopian Simplex</h3>
+<ul>
+<li>单工（simplex）通信。</li>
+<li>信道永不损坏或丢失帧。</li>
+<li>双方网络层始终就绪，处理时间可忽略，缓存无限。</li>
+<li>没有流量控制。</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/0d8faf9bbec3dd41fb58978f.png" data-desc-position="bottom"><img alt="" src="../../assets/0d8faf9bbec3dd41fb58978f.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/dedcf5b10ff21eba2972c818.png" data-desc-position="bottom"><img alt="" src="../../assets/dedcf5b10ff21eba2972c818.png"></a>
+summary:
+- 单工
+- Error-free channel
+- 无流量控制</p>
+<h3 id="32-protocol-2simplex-stop-and-wait">3.2 Protocol 2：Simplex Stop-and-Wait</h3>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>加入ACK机制</p>
+</div>
+<ul>
+<li>仍为单工，信道无错。</li>
+<li>发送方总是就绪，但接收方可能未就绪或缓存有限。<ul>
+<li>此处可以有两种解决思路: (a) 只是简单的为sender添加一个delay; (b) 让receiver提供feedback</li>
+</ul>
+</li>
+<li>接收方准备好后发送 dummy frame / ACK，发送方才可发送下一帧。</li>
+</ul>
+<p>同一时间最多只有一帧在途，称为 <strong>stop-and-wait，停等</strong>。它实现了流量控制，但链路利用率可能较低。
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/c64d25aecb8b3b1f3ac5d810.png" data-desc-position="bottom"><img alt="" src="../../assets/c64d25aecb8b3b1f3ac5d810.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/0345ea306915de813721becd.png" data-desc-position="bottom"><img alt="" src="../../assets/0345ea306915de813721becd.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/adebe1181cf4d73efa0016dd.png" data-desc-position="bottom"><img alt="" src="../../assets/adebe1181cf4d73efa0016dd.png"></a></p>
+<p>summary:
+- 单工
+- Error-channel free
+- 添加了流量控制</p>
+<h3 id="33-protocol-3noisy-channel-stop-and-wait-arq">3.3 Protocol 3：Noisy-channel Stop-and-Wait ARQ</h3>
+<p>信道可能损坏或丢失帧，故在协议 2 上增加：</p>
+<ul>
+<li>超时重传, 需要<code>timer</code>机制</li>
+<li>帧与 ACK 的编号: 这里的目的是<strong>去重</strong>, 如果sender发送的数据包已到达, 但是receiver的ACK丢了, 那么会同时到达两个相同的数据包</li>
+</ul>
+<p>这类“等待正确认后再继续，超时则重传”的机制称 <strong>PAR（Positive Acknowledgement with Retransmission）</strong> 或 <strong>ARQ（Automatic Repeat reQuest）</strong></p>
+<ul>
+<li>对于 <code>stop-and-wait</code> , 两个数字(0 / 1)即可去重
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/7ddaa45fbe0333a0500dc37d.png" data-desc-position="bottom"><img alt="" src="../../assets/7ddaa45fbe0333a0500dc37d.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/405e6fe929e9a1b8414ca3b3.png" data-desc-position="bottom"><img alt="" src="../../assets/405e6fe929e9a1b8414ca3b3.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/0f72bbcb1494a59484e757a3.png" data-desc-position="bottom"><img alt="" src="../../assets/0f72bbcb1494a59484e757a3.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/0231bcc99593844b7eb25dba.png" data-desc-position="bottom"><img alt="" src="../../assets/0231bcc99593844b7eb25dba.png"></a>
+summary:</li>
+<li>单工</li>
+<li>Noisy channel</li>
+<li>流量控制: stop-and-wait</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>在 Noisy channel 假设下, 还需要添加一些校验位, 但也有可能这些会在硬件层面实现, 所以在链路层看到的可以认为是无错的</p>
+</div>
+<h3 id="34-protocol-4one-bit-sliding-window">3.4 Protocol 4：One-bit Sliding Window</h3>
+<ul>
+<li>双工</li>
+<li>stop and wait</li>
+</ul>
+<p><strong>Piggybacking，捎带确认</strong>：暂缓单独发送 ACK，把确认字段附加到即将反向发送的数据帧中，以减少额外帧开销</p>
+<ul>
+<li>可以在一个实例中同时运行sender 和 receiver</li>
+<li>一个协议中包含两种功能, 这是我们希望的
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/9149bebaa5c05c68926c8c5e.png" data-desc-position="bottom"><img alt="" src="../../assets/9149bebaa5c05c68926c8c5e.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/1d6c67d2439cfaaedb0f3d0c.png" data-desc-position="bottom"><img alt="" src="../../assets/1d6c67d2439cfaaedb0f3d0c.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/e25a30961688a93103ba9bfb.png" data-desc-position="bottom"><img alt="" src="../../assets/e25a30961688a93103ba9bfb.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/b105d88118d596d1d75c5fed.png" data-desc-position="bottom"><img alt="" src="../../assets/b105d88118d596d1d75c5fed.png"></a></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">注意事项</p>
+<p>因为sender在进行一次send之后, 收到的<code>ack</code>与自己发送的<code>seq</code>不符, 所以它会立即进行重传, 这导致了很多浪费</p>
+</div>
+<p>summary:
+- 从 单工 -&gt; 双工
+- Noisy channel
+- 流量控制: <code>stop-and-wait</code></p>
+<h3 id="35-stop-and-wait-utlization">3.5 Stop-and-Wait 利用率 (Utlization)</h3>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/74a02707d8dc1843b2bf5cbd.png" data-desc-position="bottom"><img alt="" src="../../assets/74a02707d8dc1843b2bf5cbd.png"></a>
+工作 / 总时间</p>
+<ul>
+<li><code>T_prop</code>：传播时延。</li>
+<li><code>T_frame</code>：发送一帧所需时间。</li>
+<li><code>RTT</code>: round-trip time, 往返时延
+长距离、高速链路中 <code>T_prop</code> 很大而 <code>T_frame</code> 很小，停等会使链路大量空闲</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">理解与方法</p>
+<p>若不忽略ACK大小, 则需要在分母上加上 <span class="arithmatex">\(T_{ACK}\)</span></p>
+</div>
+<h2 id="4-sliding-window-protocols">4. Sliding Window Protocols 滑动窗口协议</h2>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/8372a8615cdfabaaf508e3be.png" data-desc-position="bottom"><img alt="" src="../../assets/8372a8615cdfabaaf508e3be.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/eb1de3269567c5014836c79e.png" data-desc-position="bottom"><img alt="" src="../../assets/eb1de3269567c5014836c79e.png"></a></p>
+<p>可以推导出:</p>
+<div class="arithmatex">\[
+Utilization = \frac{N}{2BD + 1}
+\]</div>
+<div class="admonition info">
+<p class="admonition-title">带宽时延积</p>
+<p>BDP = B * D, 带宽时延积: 在发送方连续发送数据的情况下，<strong>同一时刻能够容纳在链路中的数据量</strong>, 其中B表示带宽, D表示单向传播时延</p>
+</div>
+<p>滑动窗口允许发送方在未收到 ACK 前连续发送多帧，从而提高带宽利用率。</p>
+<ul>
+<li><strong>outstanding frames，在途帧</strong>：已发送但尚未确认的帧，数量通常与带宽时延积（BDP）相关</li>
+<li><strong>window，窗口</strong>：允许发送或接收的序号集合。</li>
+<li>sender window:<ul>
+<li>当outstanding pkts 增加, 减少sender window</li>
+<li>减少, 增加
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/ccde4de1805c3419c9720ed5.png" data-desc-position="bottom"><img alt="" src="../../assets/ccde4de1805c3419c9720ed5.png"></a></li>
+</ul>
+</li>
+<li><strong>Unprocessed frames</strong>: 被接受 但是还没有被发送给网络层 并且他们的ack还没被发送的frame</li>
+<li>receiver window:<ul>
+<li>当 unprocessed pkts 增加, 减少receiver window
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/bf67d1b90d1308e38ee509ed.png" data-desc-position="bottom"><img alt="" src="../../assets/bf67d1b90d1308e38ee509ed.png"></a>
+当窗口大小足以覆盖带宽时延积时，可接近满利用率。</li>
+</ul>
+</li>
+</ul>
+<h3 id="41-cumulative-acknowledgement">4.1 Cumulative Acknowledgement 累积确认</h3>
+<p>收到对帧 <code>n</code> 的 ACK 表示帧 <code>n-1、n-2、…</code> 都已正确到达</p>
+<p>ACK nexted expected number: 常见约定中 ACK 号 <code>n</code> 表示“下一帧期望收到 n”，即序号小于 <code>n</code> 的帧均已确认。
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/130bce4735687552084de708.png" data-desc-position="bottom"><img alt="" src="../../assets/130bce4735687552084de708.png"></a></p>
+<h3 id="42-protocol-5-go-back-n-arq">4.2 Protocol 5: Go-Back-N ARQ</h3>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/a7301b81735672a63028ccf2.png" data-desc-position="bottom"><img alt="" src="../../assets/a7301b81735672a63028ccf2.png"></a>
+- 接收窗口大小为 1。
+- 若一个帧丢失或出错，接收方丢弃其后的失序帧；发送方超时后从该帧开始重传。
+- 若序号范围为 <code>0...MAX_SEQ</code>，<strong>发送窗口必须满足：<code>Send Window Size ≤ MAX_SEQ</code></strong>，避免新旧帧序号混淆。
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/00b4e95bf670a28653aaba17.png" data-desc-position="bottom"><img alt="" src="../../assets/00b4e95bf670a28653aaba17.png"></a></p>
+<h3 id="43-protocol-6-selective-repeat-arq">4.3 Protocol 6: Selective Repeat ARQ</h3>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/c211f3a9de6df9e1bba43971.png" data-desc-position="bottom"><img alt="" src="../../assets/c211f3a9de6df9e1bba43971.png"></a>
+- Size: <code>Receive Window = Send Window</code> 并且, Send Window <span class="arithmatex">\(\leq \frac{MAX\_SEQ + 1}{2}\)</span>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/e4a92e943d0e1580a24f5a89.png" data-desc-position="bottom"><img alt="" src="../../assets/e4a92e943d0e1580a24f5a89.png"></a>
+- 接收方可缓存失序但正确的帧，并分别确认。
+- 发送方只重传丢失/出错的帧，带宽效率较高，但缓存和逻辑更复杂。</p>
+<h2 id="5-example-data-link-protocols">5. Example Data Link Protocols 链路层协议示例</h2>
+<h3 id="51-ppp-over-sonet">5.1 PPP over SONET</h3>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/8a4a0921cb1ebdbaddd69e2e.png" data-desc-position="bottom"><img alt="" src="../../assets/8a4a0921cb1ebdbaddd69e2e.png"></a>
+<strong>PPP（Point-to-Point Protocol）</strong>用于在 SONET 光链路、ADSL 等点到点链路上传送分组，主要提供：</p>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>需要简单记一下 </p>
+</div>
+<ol>
+<li>清晰界定帧边界的成帧方法，以及差错检测。</li>
+<li><strong>LCP（Link Control Protocol）</strong>：启动、测试、协商选项和正常关闭链路。</li>
+<li>与网络层协议无关的协商机制：每种网络层协议对应一个 <strong>NCP（Network Control Protocol）</strong>。</li>
+</ol>
+<p>PPP 无编号模式的帧包含：
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/86edd49953d31b42178a6fd7.png" data-desc-position="bottom"><img alt="" src="../../assets/86edd49953d31b42178a6fd7.png"></a>
+- Delimiter：<code>01111110</code>
+- Address：<code>11111111</code>
+- Control：<code>00000011</code>
+- Protocol：说明 payload 内分组类型
+- Payload：可变长度，最大值由协商决定
+- Checksum：CRC</p>
+<p>建立连接的一般过程：物理连接建立 → LCP 协商 PPP 参数 → NCP 配置网络层（如 DHCP、NAT）→ 主机可收发 IP 分组。释放时按反向顺序关闭：NCP → LCP → 物理连接。
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/892020f023ad119b20180c40.png" data-desc-position="bottom"><img alt="" src="../../assets/892020f023ad119b20180c40.png"></a></p>
+<h3 id="52-adsl">5.2 ADSL</h3>
+<p>ADSL 协议栈可借助 ATM（Asynchronous Transfer Mode）与 <strong>AAL5（ATM Adaptation Layer 5）</strong> 承载 PPP 数据。其核心目标是利用既有本地双绞线提供非对称高速接入。</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="最后更新">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月5日 22:42:19 CST">2026年12月5日</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚">
+        
+          
+          <a href="../Chapter_2/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Chapter 2">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Chapter 2
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Chapter_4/" class="md-footer__link md-footer__link--next" aria-label="下一页: Chapter 4">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Chapter 4
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "navigation.indexes", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/toc.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

@@ -1,0 +1,3424 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://qijiayi101.github.io/FLClover_note/DS/17._%E4%BA%8B%E5%8A%A1/">
+      
+      
+        <link rel="prev" href="../16._%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96/">
+      
+      
+        <link rel="next" href="../18._%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>17. 事务 - QiJiayi 的课程笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-17-transactions" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="QiJiayi 的课程笔记" class="md-header__button md-logo" aria-label="QiJiayi 的课程笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            QiJiayi 的课程笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              17. 事务
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/QiJiayi101/FLClover_note" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    QiJiayi101/FLClover_note
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="QiJiayi 的课程笔记" class="md-nav__button md-logo" aria-label="QiJiayi 的课程笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    QiJiayi 的课程笔记
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/QiJiayi101/FLClover_note" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    QiJiayi101/FLClover_note
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ADS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_1_AVL_and_Splay_Tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 1 AVL and Splay Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_2_Red-Black_and_B%2BTree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 2 Red-Black and B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_3_%E5%80%92%E6%8E%92%E7%B4%A2%E5%BC%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 3 倒排索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_4_%E5%B7%A6%E5%8A%BF%E5%A0%86%E5%92%8C%E6%96%9C%E5%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 4 左势堆和斜堆
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_5_Binomial_Queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 5 Binomial Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_6_Backtracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 6 Backtracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_7_Divide_and_Conquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 7 Divide and Conquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_8_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 8 Dynamic Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_9_Greedy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 9 Greedy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_10_NP-completement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 10 NP-completement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_11_%E8%BF%91%E4%BC%BC%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 11 近似算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_12_Local_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 12 Local Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_13_%E9%9A%8F%E6%9C%BA%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 13 随机算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_14_%E5%B9%B6%E8%A1%8C%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 14 并行算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_15_%E5%A4%96%E9%83%A8%E6%8E%92%E5%BA%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 15 外部排序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机系统原理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机系统原理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_1_%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%8A%BD%E8%B1%A1%E4%BB%A5%E5%8F%8A%E7%9B%B8%E5%85%B3%E6%8A%80%E6%9C%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 1 计算机抽象以及相关技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_2_Instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 2 Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_3_Arithmetic_for_Computers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 3 Arithmetic for Computers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_4_Processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 4 Processor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_5_%E5%BC%80%E5%8F%91%E5%AD%98%E5%82%A8%E5%99%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 5 开发存储器层次结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_6_%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 6 输入输出系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../CN/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CN
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CN/Chapter_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CN/Chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CN/Chapter_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CN/Chapter_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Cpp/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cpp
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cpp
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/C%2B%2B%E7%AC%94%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%92%B8%E9%B1%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    咸鱼
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基本语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%B8%B8%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../OS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/0._%E8%AF%BE%E7%A8%8B%E8%A6%81%E6%B1%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 课程要求
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/1._introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库系统 DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据库系统 DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1._%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 数据库介绍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2._Relational_Model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Relational Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3._Introduction_to_SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Introduction to SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4._Intermediate_SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Intermediate SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6._Entity-Relationship_Model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Entity-Relationship Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7._Relational_Database_Design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Relational Database Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12._%E7%89%A9%E7%90%86%E5%AD%98%E5%82%A8%E7%B3%BB%E7%BB%9F%2613._%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E7%BB%93%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 物理存储系统&amp;13. 数据存储结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14._%E7%B4%A2%E5%BC%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15._%E6%9F%A5%E8%AF%A2%E8%BF%87%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 查询过程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16._%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. 查询优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 事务
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 事务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-transaction-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Transaction Concept
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Transaction Concept">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-acid-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 ACID Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-fund-transfer-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Fund Transfer Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-transaction-definition-in-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Transaction Definition in SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-transaction-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Transaction State 事务状态
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-implementation-of-atomicity-and-durability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Implementation of Atomicity and Durability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Implementation of Atomicity and Durability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-shadow-database-scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Shadow-Database Scheme 影子数据库
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-concurrent-executions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Concurrent Executions 并发执行
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Concurrent Executions 并发执行">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Schedules 调度
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-serializability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Serializability 可串行化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Serializability 可串行化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-conflict-serializability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Conflict Serializability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-recoverability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Recoverability 可恢复性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Recoverability 可恢复性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-recoverable-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Recoverable Schedule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cascading-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Cascading Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-cascadeless-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Cascadeless Schedule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-implementation-of-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Implementation of Isolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-testing-for-serializability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Testing for Serializability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Testing for Serializability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-precedence-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Precedence Graph 优先图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-test-for-conflict-serializability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Test for Conflict Serializability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-concurrency-control-vs-serializability-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Concurrency Control vs. Serializability Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18._%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 并发控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19._%E6%81%A2%E5%A4%8D%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 恢复系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E5%9B%BE%E5%83%8F%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图像信息处理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    图像信息处理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%9B%BE%E5%83%8F%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86/dip_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dip_note
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-transaction-concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Transaction Concept
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Transaction Concept">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-acid-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 ACID Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-fund-transfer-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Fund Transfer Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-transaction-definition-in-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Transaction Definition in SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-transaction-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Transaction State 事务状态
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-implementation-of-atomicity-and-durability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Implementation of Atomicity and Durability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Implementation of Atomicity and Durability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-shadow-database-scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Shadow-Database Scheme 影子数据库
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-concurrent-executions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Concurrent Executions 并发执行
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Concurrent Executions 并发执行">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Schedules 调度
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-serializability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Serializability 可串行化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Serializability 可串行化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-conflict-serializability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Conflict Serializability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-recoverability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Recoverability 可恢复性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Recoverability 可恢复性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-recoverable-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Recoverable Schedule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-cascading-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Cascading Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-cascadeless-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Cascadeless Schedule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-implementation-of-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Implementation of Isolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-testing-for-serializability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Testing for Serializability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Testing for Serializability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-precedence-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Precedence Graph 优先图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-test-for-conflict-serializability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Test for Conflict Serializability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-concurrency-control-vs-serializability-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Concurrency Control vs. Serializability Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="chapter-17-transactions">Chapter 17: Transactions 事务</h1>
+<h2 id="1-transaction-concept">1. Transaction Concept</h2>
+<p>DBMS 需要处理两个核心问题:</p>
+<ul>
+<li>多用户或多程序的并发执行</li>
+<li>各类故障</li>
+<li>硬件故障</li>
+<li>系统崩溃</li>
+<li>事务内部错误</li>
+</ul>
+<p><strong>Transaction 事务</strong>:</p>
+<div class="admonition info">
+<p class="admonition-title">事务</p>
+<p>访问并可能更新多个数据项的一段程序执行单元</p>
+</div>
+<p>通常一个事务由若干 SQL 语句组成, 并以:</p>
+<ul>
+<li><code>commit</code></li>
+<li><code>rollback</code></li>
+</ul>
+<p>结束</p>
+<p>事务需要满足:</p>
+<ul>
+<li>事务开始时看到的数据库应该是一致的</li>
+<li>事务执行过程中数据库可以暂时不一致</li>
+<li>事务提交后数据库必须重新一致</li>
+</ul>
+<h3 id="11-acid-properties">1.1 ACID Properties</h3>
+<p>为了保持数据库的完整性, DBMS 需要保证事务的 ACID 性质</p>
+<p><strong>Atomicity 原子性</strong></p>
+<ul>
+<li>事务的所有操作要么全部反映到数据库中</li>
+<li>要么全部不反映</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>由 transaction-management 和 recovery-management 负责</p>
+</div>
+<p><strong>Consistency 一致性</strong></p>
+<ul>
+<li>事务在隔离执行时, 应保持数据库一致性</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>主要由 application programmer 负责保证事务逻辑正确</p>
+</div>
+<p><strong>Isolation 隔离性</strong></p>
+<ul>
+<li>多个事务并发执行时, 每个事务都不应感知到其他并发事务的中间结果</li>
+<li>一个事务的中间状态必须对其他事务隐藏</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>由 concurrency-control component 负责</p>
+</div>
+<p><strong>Durability 持久性</strong></p>
+<ul>
+<li>事务成功完成后, 即使系统发生故障, 它对数据库的修改也必须保留</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>由 recovery-management component 负责</p>
+</div>
+<h3 id="12-fund-transfer-example">1.2 Fund Transfer Example</h3>
+<p>从账户 A 转 50 到账户 B:</p>
+<div class="highlight"><pre><span></span><code>read(A)
+A := A - 50
+write(A)
+read(B)
+B := B + 50
+write(B)
+commit
+</code></pre></div>
+<p>原子性:</p>
+<ul>
+<li>若事务在写 A 后、写 B 前失败</li>
+<li>系统必须保证 A 的修改不会单独留在数据库中</li>
+</ul>
+<p>一致性:</p>
+<ul>
+<li>执行前后 <span class="arithmatex">\(A+B\)</span> 的总和不变</li>
+</ul>
+<p>持久性:</p>
+<ul>
+<li>一旦用户收到转账成功通知, 即使之后系统崩溃, 更新也必须保留</li>
+</ul>
+<p>隔离性:</p>
+<ul>
+<li>若另一个事务在写 A 后、写 B 前读取数据库</li>
+<li>它会看到 <span class="arithmatex">\(A+B\)</span> 减少的不一致状态</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">理解与方法</p>
+<p>串行执行可以简单保证隔离性, 但并发执行有更高性能, 因此需要并发控制</p>
+</div>
+<h3 id="13-transaction-definition-in-sql">1.3 Transaction Definition in SQL</h3>
+<p>在 SQL 中:</p>
+<ul>
+<li>事务隐式开始</li>
+<li>当前事务可以通过以下语句结束:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">commit</span><span class="w"> </span><span class="k">work</span><span class="p">;</span>
+</code></pre></div>
+<p>提交当前事务并开始新事务</p>
+<div class="highlight"><pre><span></span><code><span class="k">rollback</span><span class="w"> </span><span class="k">work</span><span class="p">;</span>
+</code></pre></div>
+<p>回滚当前事务</p>
+<hr>
+<h2 id="2-transaction-state">2. Transaction State 事务状态</h2>
+<p>事务可能处于以下状态:
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/04fbb80e9d1a70b3de9bb556.png" data-desc-position="bottom"><img alt="Pasted image 20260626134631" src="../../assets/04fbb80e9d1a70b3de9bb556.png"></a>
+- <strong>Active</strong>
+  - 初始状态
+  - 事务正在执行
+- <strong>Partially committed</strong>
+  - 最后一条语句已经执行完
+  - 但结果可能还在内存 buffer 中
+- <strong>Failed</strong>
+  - 发现无法继续正常执行
+- <strong>Committed</strong>
+  - 事务成功完成
+- <strong>Aborted</strong>
+  - 事务已经回滚
+  - 数据库恢复到事务开始前状态</p>
+<p>事务 aborted 后有两种选择:</p>
+<ul>
+<li>restart transaction</li>
+<li>适用于不是事务内部逻辑错误导致的失败</li>
+<li>kill transaction</li>
+</ul>
+<hr>
+<h2 id="3-implementation-of-atomicity-and-durability">3. Implementation of Atomicity and Durability</h2>
+<p>原子性和持久性由 recovery-management component 支持</p>
+<h3 id="31-shadow-database-scheme">3.1 Shadow-Database Scheme 影子数据库</h3>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/e0807afb22e3ad1c3055df04.png" data-desc-position="bottom"><img alt="Pasted image 20260626135054" src="../../assets/e0807afb22e3ad1c3055df04.png"></a>
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/f6f8b3242b1f841485b2a871.png" data-desc-position="bottom"><img alt="Pasted image 20260626135157" src="../../assets/f6f8b3242b1f841485b2a871.png"></a>
+<strong>shadow-database scheme</strong> 是一种简单但低效的方法</p>
+<p>核心思想:</p>
+<ul>
+<li>有一个指针 <code>db_pointer</code> 始终指向当前一致的数据库副本</li>
+<li>所有更新都在新创建的数据库副本上完成</li>
+<li>原始副本不被修改, 称为 <strong>shadow copy 影子拷贝</strong></li>
+</ul>
+<p>若事务 abort:</p>
+<ul>
+<li>直接删除新副本</li>
+<li><code>db_pointer</code> 仍指向原 shadow copy</li>
+</ul>
+<p>若事务 commit:</p>
+<ol>
+<li>将新副本中所有内存页 flush 到磁盘</li>
+<li>原子地修改 <code>db_pointer</code>, 使其指向新副本</li>
+<li>删除旧副本</li>
+</ol>
+<p>要求:</p>
+<ul>
+<li><code>db_pointer</code> 的更新必须是原子的</li>
+<li>通常存放在单个 disk sector 中</li>
+<li>没有并发事务</li>
+<li>假设磁盘本身不会损坏</li>
+</ul>
+<p>缺点:</p>
+<ul>
+<li>对大型数据库极其低效</li>
+<li>单个事务也需要复制整个数据库</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">注意事项</p>
+<p>该思想适合文本编辑器, 但不适合大型 DBMS; 后续恢复系统会使用更好的日志方法</p>
+</div>
+<hr>
+<h2 id="4-concurrent-executions">4. Concurrent Executions 并发执行</h2>
+<p>DBMS 允许多个事务并发执行</p>
+<p>优点:</p>
+<ul>
+<li>提高处理器和磁盘利用率</li>
+<li>一个事务使用 CPU 时, 另一个事务可以读写磁盘</li>
+<li>提高 transaction throughput 吞吐量</li>
+<li>降低平均响应时间</li>
+<li>短事务不用等待长事务全部完成</li>
+</ul>
+<p>问题:</p>
+<ul>
+<li>即使每个事务单独执行都是正确的</li>
+<li>并发交错执行仍可能破坏一致性</li>
+</ul>
+<p>因此需要:</p>
+<div class="admonition info">
+<p class="admonition-title">概念与定义</p>
+<p><strong>concurrency control schemes 并发控制机制</strong></p>
+</div>
+<p>目标:</p>
+<ul>
+<li>实现 isolation</li>
+<li>控制并发事务之间的相互影响</li>
+<li>防止并发执行破坏数据库一致性</li>
+</ul>
+<h3 id="41-schedules">4.1 Schedules 调度</h3>
+<p><strong>schedule 调度</strong>:</p>
+<div class="admonition info">
+<p class="admonition-title">调度</p>
+<p>表示并发事务中各条指令按时间执行顺序排列的序列</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/c3f27daa4f6de8fac0c2add9.png" data-desc-position="bottom"><img alt="Pasted image 20260626135635" src="../../assets/c3f27daa4f6de8fac0c2add9.png"></a></p>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>这里虽然交换顺序后 A B 结果不一样, 但是不破坏一致性要求</p>
+</div>
+<p>一个 schedule 必须:</p>
+<ul>
+<li>包含所有事务的所有指令</li>
+<li>保持每个事务内部指令的原有顺序</li>
+</ul>
+<p><strong>serial schedule 串行调度</strong>:
+<em>（图片文件缺失：Pasted image 20260626135826.png）</em>
+- 一个事务完全执行完后, 下一个事务才开始
+- 若有 <span class="arithmatex">\(n\)</span> 个事务, 可能有 <span class="arithmatex">\(n!\)</span> 种串行调度</p>
+<div class="admonition tip">
+<p class="admonition-title">理解与方法</p>
+<p>串行调度一定能保持一致性, 但并发度低</p>
+</div>
+<p><strong>concurrent schedule 并发调度</strong>:
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/e1aec135706f709d09147751.png" data-desc-position="bottom"><img alt="Pasted image 20260626140049" src="../../assets/e1aec135706f709d09147751.png"></a>
+- 多个事务的指令交错执行
+- 可能保持一致性, 也可能破坏一致性</p>
+<hr>
+<h2 id="5-serializability">5. Serializability 可串行化</h2>
+<p>显然, 串行执行一组事务可以保持数据库一致性</p>
+<p>问题是:</p>
+<div class="admonition question">
+<p class="admonition-title">思考</p>
+<p>一个并发 schedule 是否等价于某个 serial schedule?</p>
+</div>
+<p>定义:</p>
+<p><strong>serializable schedule 可串行化调度</strong>:</p>
+<div class="admonition info">
+<p class="admonition-title">可串行化</p>
+<p><strong>Definition</strong>:  如果一个 schedule 等价于某个 serial schedule, 则称它是 <strong>serializable</strong></p>
+</div>
+<p>serializable schedule 是正确的并发调度</p>
+<p>常见等价概念:</p>
+<ul>
+<li>conflict serializability 冲突可串行化</li>
+<li>view serializability 视图可串行化</li>
+</ul>
+<p>为讨论方便, 下文只考虑:</p>
+<ul>
+<li><code>read(Q)</code></li>
+<li><code>write(Q)</code></li>
+</ul>
+<h3 id="51-conflict-serializability">5.1 Conflict Serializability</h3>
+<p>两个不同事务 <span class="arithmatex">\(T_i\)</span>, <span class="arithmatex">\(T_j\)</span> 的指令 <span class="arithmatex">\(l_i\)</span>, <span class="arithmatex">\(l_j\)</span> 冲突当且仅当:</p>
+<ul>
+<li>它们访问同一个数据项 <span class="arithmatex">\(Q\)</span></li>
+<li>且至少一个操作是 <code>write(Q)</code></li>
+</ul>
+<p>四种情况:</p>
+<ul>
+<li><code>read(Q)</code> 与 <code>read(Q)</code> 不冲突</li>
+<li><code>read(Q)</code> 与 <code>write(Q)</code> 冲突</li>
+<li><code>write(Q)</code> 与 <code>read(Q)</code> 冲突</li>
+<li><code>write(Q)</code> 与 <code>write(Q)</code> 冲突</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">注意事项</p>
+<p>冲突操作的执行顺序不能交换; 非冲突操作可以交换</p>
+</div>
+<p><strong>conflict equivalent 冲突等价</strong>:</p>
+<p>若 schedule <span class="arithmatex">\(S\)</span> 可以通过一系列非冲突指令的交换变成 <span class="arithmatex">\(S'\)</span>, 则 <span class="arithmatex">\(S\)</span> 与 <span class="arithmatex">\(S'\)</span> 冲突等价</p>
+<p><strong>conflict serializable 冲突可串行化</strong>:</p>
+<p>若一个并发 schedule 与某个 serial schedule 冲突等价, 则它是 conflict serializable</p>
+<hr>
+<h2 id="6-recoverability">6. Recoverability 可恢复性</h2>
+<p>并发事务中, 若一个事务读取了另一个尚未提交事务写入的数据, 就可能产生恢复问题
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/0890234ebd3f793931d817ba.png" data-desc-position="bottom"><img alt="Pasted image 20260626193005" src="../../assets/0890234ebd3f793931d817ba.png"></a></p>
+<h3 id="61-recoverable-schedule">6.1 Recoverable Schedule</h3>
+<p><strong>recoverable schedule 可恢复调度</strong>:</p>
+<p>若事务 <span class="arithmatex">\(T_j\)</span> 读取了事务 <span class="arithmatex">\(T_i\)</span> 之前写入的数据项, 则 <span class="arithmatex">\(T_i\)</span> 的 commit 必须出现在 <span class="arithmatex">\(T_j\)</span> 的 commit 之前
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/caa409a3335af5dcf7ba0e6d.png" data-desc-position="bottom"><img alt="Pasted image 20260626193053" src="../../assets/caa409a3335af5dcf7ba0e6d.png"></a></p>
+<div class="admonition info">
+<p class="admonition-title">概念与定义</p>
+<p>可恢复调度: 先写的事务先提交</p>
+</div>
+<p>否则:</p>
+<ul>
+<li>若 <span class="arithmatex">\(T_j\)</span> 先提交</li>
+<li>随后 <span class="arithmatex">\(T_i\)</span> abort</li>
+<li><span class="arithmatex">\(T_j\)</span> 已经基于无效数据提交, 无法正确恢复</li>
+</ul>
+<h3 id="62-cascading-rollback">6.2 Cascading Rollback</h3>
+<p><strong>cascading rollback 级联回滚</strong>:</p>
+<div class="admonition info">
+<p class="admonition-title">概念与定义</p>
+<p>一个事务失败导致一系列读过它数据的事务也必须回滚</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/e737d435c8e28e8633d708a5.png" data-desc-position="bottom"><img alt="Pasted image 20260626193420" src="../../assets/e737d435c8e28e8633d708a5.png"></a></p>
+<p>这会撤销大量工作, 应尽量避免</p>
+<h3 id="63-cascadeless-schedule">6.3 Cascadeless Schedule</h3>
+<p><strong>cascadeless schedule 无级联调度</strong>:
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/9f16dc09c4eb2d8dca46b8e7.png" data-desc-position="bottom"><img alt="Pasted image 20260626193548" src="../../assets/9f16dc09c4eb2d8dca46b8e7.png"></a>
+对于每一对事务 <span class="arithmatex">\(T_1\)</span>, <span class="arithmatex">\(T_2\)</span>:</p>
+<ul>
+<li>若 <span class="arithmatex">\(T_2\)</span> 要读取 <span class="arithmatex">\(T_1\)</span> 写入的数据</li>
+<li>则 <span class="arithmatex">\(T_1\)</span> 的 commit 必须出现在 <span class="arithmatex">\(T_2\)</span> 的 read 之前</li>
+</ul>
+<p>关系:</p>
+<div class="admonition note">
+<p class="admonition-title">补充说明</p>
+<p>每个 cascadeless schedule 都是 recoverable</p>
+</div>
+<p>DBMS 通常希望限制调度为 cascadeless</p>
+<hr>
+<h2 id="7-implementation-of-isolation">7. Implementation of Isolation</h2>
+<p>最简单的隔离实现:</p>
+<ul>
+<li>一次只允许一个事务执行</li>
+<li>产生 serial schedule</li>
+</ul>
+<p>缺点:</p>
+<ul>
+<li>并发性极差</li>
+</ul>
+<p>为了保持一致性, schedule 应满足:</p>
+<ul>
+<li>conflict serializable 或 view serializable</li>
+<li>recoverable</li>
+<li>最好 cascadeless</li>
+</ul>
+<p>并发控制协议在两者之间权衡:</p>
+<ul>
+<li>允许的并发度</li>
+<li>协议自身的开销</li>
+</ul>
+<p>有些协议只允许 conflict-serializable schedule</p>
+<p>有些协议可以允许 view-serializable 但非 conflict-serializable schedule</p>
+<hr>
+<h2 id="8-testing-for-serializability">8. Testing for Serializability</h2>
+<p>给定事务集合 <span class="arithmatex">\(T_1, T_2, ..., T_n\)</span> 的一个 schedule, 可以用 precedence graph 判断 conflict serializability</p>
+<h3 id="81-precedence-graph">8.1 Precedence Graph 优先图</h3>
+<p><strong>precedence graph 前驱图/优先图</strong>:</p>
+<ul>
+<li>有向图</li>
+<li>顶点是事务</li>
+<li>若 <span class="arithmatex">\(T_i\)</span> 和 <span class="arithmatex">\(T_j\)</span> 有冲突操作</li>
+<li>且 <span class="arithmatex">\(T_i\)</span> 更早访问导致冲突的数据项</li>
+<li>则画边:</li>
+</ul>
+<div class="arithmatex">\[
+T_i \rightarrow T_j
+\]</div>
+<p>可以在边上标记发生冲突的数据项
+<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/f9f92449a490ca1b0d5f5132.png" data-desc-position="bottom"><img alt="Pasted image 20260626194650" src="../../assets/f9f92449a490ca1b0d5f5132.png"></a></p>
+<h3 id="82-test-for-conflict-serializability">8.2 Test for Conflict Serializability</h3>
+<p>定理:</p>
+<div class="admonition tip">
+<p class="admonition-title">冲突可串行化的判定</p>
+<p>一个 schedule 是 conflict serializable 当且仅当它的 precedence graph <strong>无环(acyclic)</strong></p>
+</div>
+<p>若 precedence graph 无环:</p>
+<ul>
+<li>可以对图做 topological sorting 拓扑排序</li>
+<li>得到一个等价的串行化顺序</li>
+</ul>
+<p>例如可能得到:</p>
+<div class="arithmatex">\[
+T_1 \rightarrow T_3 \rightarrow T_2 \rightarrow T_4
+\]</div>
+<p>或:</p>
+<div class="arithmatex">\[
+T_1 \rightarrow T_2 \rightarrow T_3 \rightarrow T_4
+\]</div>
+<h3 id="84-concurrency-control-vs-serializability-tests">8.4 Concurrency Control vs. Serializability Tests</h3>
+<p>执行后再检测 serializability 已经太晚</p>
+<p>DBMS 的目标是:</p>
+<ul>
+<li>设计 concurrency control protocol</li>
+<li>从一开始就保证产生的 schedule 可串行化</li>
+</ul>
+<p>serializability test 的作用:</p>
+<ul>
+<li>帮助理解并发控制协议为什么正确</li>
+<li>不是实际执行时的主要控制手段</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="最后更新">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月5日 22:42:19 CST">2026年12月5日</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚">
+        
+          
+          <a href="../16._%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 16. 查询优化">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                16. 查询优化
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../18._%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6/" class="md-footer__link md-footer__link--next" aria-label="下一页: 18. 并发控制">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                18. 并发控制
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "navigation.indexes", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/toc.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

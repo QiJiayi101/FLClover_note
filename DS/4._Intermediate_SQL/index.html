@@ -1,0 +1,3380 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://qijiayi101.github.io/FLClover_note/DS/4._Intermediate_SQL/">
+      
+      
+        <link rel="prev" href="../3._Introduction_to_SQL/">
+      
+      
+        <link rel="next" href="../6._Entity-Relationship_Model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>4. Intermediate SQL - QiJiayi 的课程笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-4-intermediate-sql" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="QiJiayi 的课程笔记" class="md-header__button md-logo" aria-label="QiJiayi 的课程笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            QiJiayi 的课程笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. Intermediate SQL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/QiJiayi101/FLClover_note" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    QiJiayi101/FLClover_note
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="QiJiayi 的课程笔记" class="md-nav__button md-logo" aria-label="QiJiayi 的课程笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    QiJiayi 的课程笔记
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/QiJiayi101/FLClover_note" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    QiJiayi101/FLClover_note
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ADS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_1_AVL_and_Splay_Tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 1 AVL and Splay Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_2_Red-Black_and_B%2BTree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 2 Red-Black and B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_3_%E5%80%92%E6%8E%92%E7%B4%A2%E5%BC%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 3 倒排索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_4_%E5%B7%A6%E5%8A%BF%E5%A0%86%E5%92%8C%E6%96%9C%E5%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 4 左势堆和斜堆
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_5_Binomial_Queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 5 Binomial Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_6_Backtracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 6 Backtracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_7_Divide_and_Conquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 7 Divide and Conquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_8_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 8 Dynamic Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/Lecture_9_Greedy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lecture 9 Greedy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_10_NP-completement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 10 NP-completement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_11_%E8%BF%91%E4%BC%BC%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 11 近似算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_12_Local_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 12 Local Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_13_%E9%9A%8F%E6%9C%BA%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 13 随机算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_14_%E5%B9%B6%E8%A1%8C%E7%AE%97%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 14 并行算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ADS/lecture_15_%E5%A4%96%E9%83%A8%E6%8E%92%E5%BA%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    lecture 15 外部排序
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机系统原理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机系统原理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_1_%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%8A%BD%E8%B1%A1%E4%BB%A5%E5%8F%8A%E7%9B%B8%E5%85%B3%E6%8A%80%E6%9C%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 1 计算机抽象以及相关技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_2_Instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 2 Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_3_Arithmetic_for_Computers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 3 Arithmetic for Computers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_4_Processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 4 Processor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_5_%E5%BC%80%E5%8F%91%E5%AD%98%E5%82%A8%E5%99%A8%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 5 开发存储器层次结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/chapter_6_%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chapter 6 输入输出系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../CN/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CN
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CN/Chapter_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CN/Chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CN/Chapter_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CN/Chapter_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Cpp/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cpp
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cpp
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/C%2B%2B%E7%AC%94%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%8F%98%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    变量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%92%B8%E9%B1%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    咸鱼
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基本语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Cpp/%E5%B8%B8%E9%87%8F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../OS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/0._%E8%AF%BE%E7%A8%8B%E8%A6%81%E6%B1%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 课程要求
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/1._introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OS/Chapter_7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapter 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库系统 DS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据库系统 DS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1._%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BB%8B%E7%BB%8D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 数据库介绍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2._Relational_Model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Relational Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3._Introduction_to_SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Introduction to SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Intermediate SQL
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Intermediate SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-sql-data-types-and-schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. SQL Data Types and Schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-integrity-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Integrity Constraints 完整性约束
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Integrity Constraints 完整性约束">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-referential-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Referential Integrity 参照完整性约束
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Assertions 断言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Triggers 触发器
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Authorization 授权
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Authorization 授权">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Authorization 授权
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-authorization-and-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Authorization and Views 授权和视图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-granting-of-privileges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Granting of Privileges 权限的授予
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-security-specification-in-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Security Specification in SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-revoking-authorization-in-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Revoking Authorization in SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-limiations-of-sql-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Limiations of SQL Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-audit-trails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Audit Trails 审计跟踪
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-embedded-sql-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Embedded SQL 嵌入式SQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Embedded SQL 嵌入式SQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-queryoracle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Query(Oracle)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dynamic-sql-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Dynamic SQL 动态SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-odbc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ODBC
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6._Entity-Relationship_Model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Entity-Relationship Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7._Relational_Database_Design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Relational Database Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12._%E7%89%A9%E7%90%86%E5%AD%98%E5%82%A8%E7%B3%BB%E7%BB%9F%2613._%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8%E7%BB%93%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 物理存储系统&amp;13. 数据存储结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14._%E7%B4%A2%E5%BC%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15._%E6%9F%A5%E8%AF%A2%E8%BF%87%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. 查询过程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16._%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. 查询优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17._%E4%BA%8B%E5%8A%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. 事务
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18._%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. 并发控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19._%E6%81%A2%E5%A4%8D%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. 恢复系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E5%9B%BE%E5%83%8F%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图像信息处理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    图像信息处理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%9B%BE%E5%83%8F%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86/dip_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dip_note
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-sql-data-types-and-schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. SQL Data Types and Schemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-integrity-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Integrity Constraints 完整性约束
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Integrity Constraints 完整性约束">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-referential-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Referential Integrity 参照完整性约束
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Assertions 断言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Triggers 触发器
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Authorization 授权
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Authorization 授权">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Authorization 授权
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-authorization-and-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Authorization and Views 授权和视图
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-granting-of-privileges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Granting of Privileges 权限的授予
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-security-specification-in-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Security Specification in SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-revoking-authorization-in-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Revoking Authorization in SQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-limiations-of-sql-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Limiations of SQL Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-audit-trails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Audit Trails 审计跟踪
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-embedded-sql-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Embedded SQL 嵌入式SQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Embedded SQL 嵌入式SQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-queryoracle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Query(Oracle)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Update
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dynamic-sql-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Dynamic SQL 动态SQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-odbc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ODBC
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="chapter-4-intermediate-sql">Chapter 4: Intermediate SQL</h1>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/a12fbf7ab062d5be81136a98.png" data-desc-position="bottom"><img alt="image-20260330190046253-1774868601149-2" src="../../assets/a12fbf7ab062d5be81136a98.png"></a></p>
+<h2 id="1-sql-data-types-and-schemas">1. SQL Data Types and Schemas</h2>
+<ul>
+<li>
+<p>Built-in Data Types in SQL SQL中的内置数据类型</p>
+</li>
+<li>
+<p>User-Defined Types 用户自定义类型</p>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="n">Dollars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span>
+
+<span class="c1">-- 使用自定义类型</span>
+<span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">department</span>
+<span class="w">    </span><span class="p">(</span><span class="n">dept_name</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span>
+<span class="w">    </span><span class="n">building</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">15</span><span class="p">),</span>
+<span class="w">    </span><span class="n">budget</span><span class="w"> </span><span class="n">Dollars</span><span class="p">);</span>
+
+<span class="c1">-- 创建新的domain</span>
+<span class="k">create</span><span class="w"> </span><span class="k">domain</span><span class="w"> </span><span class="n">Dollars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="k">create</span><span class="w"> </span><span class="k">domain</span><span class="w"> </span><span class="n">Pounds</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span>
+
+<span class="c1">-- 使用自定义的domain</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">instructor</span>
+<span class="w">    </span><span class="p">(</span><span class="n">ID</span><span class="w"> </span><span class="nb">char</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="k">primary</span><span class="w"> </span><span class="k">key</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span>
+<span class="w">    </span><span class="n">dept_name</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span>
+<span class="w">    </span><span class="n">salary</span><span class="w"> </span><span class="n">Dollars</span><span class="p">,</span>
+<span class="w">    </span><span class="n">comm</span><span class="w"> </span><span class="n">Pounds</span><span class="p">);</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">概念与定义</p>
+<p><strong>create type 和 create domain 的区别</strong></p>
+<ul>
+<li>Domain 可以拥有约束, 例如:<code>not null</code>, 并且可以为该域类型的变量定义默认值</li>
+<li>域不是强类型的, 而且只要底层类型兼容, 一种域类型的值就可以赋值给另一种域类型的值</li>
+</ul>
+</div>
+<ul>
+<li>Large-Object Types 大对象类型: photos, videos, CAD files等作为大对象进行存储</li>
+<li>blob: 二进制大对象, 对象是大量未解释的二进制数据, 其解释权留给数据库系统之外的应用程序</li>
+<li>clob: 字符大对象, 对象是大量字符数据的集合</li>
+<li>当查询返回大对象时, 返回的是一个指针, 而不是大对象本身</li>
+<li>Catalogs (目录), schemas and environments</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/4bab257ba81514d0b8f9c530.png" data-desc-position="bottom"><img alt="image-20260331134558155" src="../../assets/4bab257ba81514d0b8f9c530.png"></a></p>
+<hr>
+<h2 id="2-integrity-constraints">2. Integrity Constraints 完整性约束</h2>
+<p><strong>完整性约束</strong> 防止对数据库的意外损坏, 通过确保对数据库的授权更改, 不会导致数据一致性的丢失; 例如:</p>
+<ul>
+<li>instructor_name 不能为 null</li>
+<li>任意两个instructor不能拥有相同的ID</li>
+</ul>
+<p>包括 <strong>域完整性, 实体完整性(主键的约束), 参照完整性(外键的约束) 和 用户自定义的完整性约束</strong></p>
+<p>完整性约束 是 <strong>数据库实例 Instance</strong> 必须遵循的</p>
+<p>完整性约束由 <strong>DBMS</strong> 维护</p>
+<p>在单一关系上的约束:</p>
+<ul>
+<li>not null</li>
+<li>primary key</li>
+<li>unique</li>
+<li>check(P), 其中 P 是一个谓词</li>
+</ul>
+<p>在SQL-92中, 允许使用check子句, 对domains进行限制:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DOMAIN</span><span class="w"> </span><span class="n">hourly</span><span class="o">-</span><span class="n">wage</span><span class="w"> </span><span class="nb">numeric</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">    </span><span class="k">constraint</span><span class="w"> </span><span class="n">value</span><span class="o">-</span><span class="n">test</span><span class="w"> </span><span class="k">check</span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">4</span><span class="p">.</span><span class="mi">00</span><span class="p">);</span>
+<span class="c1">-- 其中 value-test 作为约束自定义名称是可选的, 用于指示update违反了哪个constraint;</span>
+</code></pre></div>
+<h3 id="21-referential-integrity">2.1 Referential Integrity 参照完整性约束</h3>
+<p><strong>参照完整性</strong> 要求外键的值, 必须是其引用的主表中<strong>主键</strong>的合法值, 或者是NULL</p>
+<p>若 <span class="arithmatex">\(r_1(R_1)\)</span> 和 <span class="arithmatex">\(r_2(R_2)\)</span> 分别为 主键是<span class="arithmatex">\(K_1\)</span>与<span class="arithmatex">\(K_2\)</span>的关系</p>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/aba00cb550a4b0db079d8110.png" data-desc-position="bottom"><img alt="image-20260331143811340" src="../../assets/aba00cb550a4b0db079d8110.png"></a></p>
+<p>参照完整性约束 也可以被叫做<strong>子集依赖性</strong>, 因为:</p>
+<div class="arithmatex">\[
+\Pi_\alpha(r_2) \subset \Pi_{K_1}(r_1)
+\]</div>
+<hr>
+<p><strong>数据库修改时, 关于参照完整性约束的检查</strong>:</p>
+<ol>
+<li>Insert: 插入是外键的值必须在被参照关系中存在</li>
+<li>Delete: 当在被参照关系中要删除一个元组, 若该被参照的属性值在参照关系中存在, 则:</li>
+<li>拒绝删除请求, 并抛出一个错误</li>
+<li>
+<p>同时删除参照关系中的元组</p>
+</li>
+<li>
+<p>Update: </p>
+</li>
+<li>若修改参照关系中的元组, 类似于Insert</li>
+<li>若修改被参照关系中的元组, 类似于Delete</li>
+</ol>
+<hr>
+<p>默认情况下, 外键引用<strong>被参照关系</strong>中的<strong>主键属性</strong></p>
+<ul>
+<li>被引用表中的引用列可以显示指定, 但是必须被声明为<strong>主键/候选键</strong></li>
+</ul>
+<hr>
+<p><strong>SQL 中的级联操作 Cascading Actions</strong></p>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/d37b785a84d11e5097284910.png" data-desc-position="bottom"><img alt="image-20260410134158230" src="../../assets/d37b785a84d11e5097284910.png"></a></p>
+<ul>
+<li>由于 <code>on delete cascade</code> 子句的存在，如果删除 <strong>department</strong> 中的一个元组会导致参照完整性约束违规，那么该删除操作将“级联”到 <strong>course</strong> 关系，删除 <strong>course</strong> 中引用了被删除 <strong>department</strong> 的元组。</li>
+<li>级联更新类似</li>
+</ul>
+<p>如果存在一条跨越多个关系的外键依赖链，且每条依赖都指定了 <code>on delete cascade</code>（删除级联），那么<strong>在链的一端进行的删除或更新操作可以传播到整个链</strong>。</p>
+<p>但是，如果级联更新或删除导致了<strong>约束违规（constraint violation）</strong>，且该违规无法通过进一步的级联操作来处理，系统将<strong>中止该事务（aborts the transaction）</strong>。</p>
+<ul>
+<li>结果是，由该事务及其级联操作引起的<strong>所有更改都会被撤销（undone）</strong>。</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">可延迟约束</p>
+<p><strong>注意：</strong> 约束也可以被指定为<strong>可延迟的（deferrable）</strong>，这意味着默认情况下它会立即被检查，但在需要时可以推迟检查。对于声明为可延迟的约束，指定约束的检查会被推迟到该事务结束之时。</p>
+<ul>
+<li><strong>也就是说：</strong> 只要后续步骤在事务结束前消除了违规，中间步骤是被允许违反参照完整性的。</li>
+<li><strong>否则，</strong> 创建某些数据库状态将会很困难，例如，插入两个外键相互指向对方的元组（记录）。</li>
+<li><strong>例如</strong> 关系中的配偶属性：
+    <strong><em>marriedperson (name, address, spouse)</em></strong></li>
+</ul>
+</div>
+<p><strong>级联的替代方案</strong>:</p>
+<ul>
+<li><code>on delete set null</code></li>
+<li><code>on delete set default</code></li>
+</ul>
+<hr>
+<h3 id="22-assertions">2.2 Assertions 断言</h3>
+<p>断言 是一个 <strong>predicate</strong> , 表达了我们希望数据库始终满足的条件</p>
+<ul>
+<li>用于多个关系上的复杂条件检查</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">ASSERTION</span><span class="w"> </span><span class="o">&lt;</span><span class="err">断言名称</span><span class="o">&gt;</span>
+<span class="k">CHECK</span><span class="w"> </span><span class="o">&lt;</span><span class="err">谓词</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>当建立断言时，系统会在 <strong>每一次可能违反断言的更新操作</strong> 上测试其有效性。（当 <strong>谓词</strong> 为真时，操作通过；否则报告错误。）</p>
+<p>这种测试可能会引入大量的 <strong>开销</strong>；因此应 <strong>非常谨慎地使用断言</strong>。</p>
+<hr>
+<h3 id="23-triggers">2.3 Triggers 触发器</h3>
+<p><strong>触发器（Trigger）</strong> 是一条由系统<strong>自动</strong>执行的语句，它是作为<strong>对数据库进行修改</strong>的<strong>副作用</strong>而发生的。</p>
+<p><strong>要设计触发器机制，我们必须：</strong></p>
+<ul>
+<li>指定触发器执行的<strong>条件</strong>。</li>
+<li>指定触发器执行时采取的<strong>动作</strong>。</li>
+</ul>
+<p><strong>Triggering event</strong>: Insert, Delete, Update</p>
+<ul>
+<li>对于Update的触发器, 可以限制具体属性</li>
+<li><code>create trigger overdraft-trigger after update of balance on account</code></li>
+</ul>
+<p>可以指明 <strong>before</strong> 与 <strong>after</strong></p>
+<ul>
+<li>可以引用更新前后的属性值:</li>
+<li>将旧行引用为<code>orow</code></li>
+<li>新行引用为<code>nrow</code></li>
+</ul>
+<p><strong>语句级触发器(for each statement)</strong>, 相较于<strong>行级触发器(for each row)</strong>, 在处理更新大量行的SQL语句时, 效率可能更高</p>
+<ul>
+<li>使用referencing old table 或 referencing new table来指代包含受影响的行的<strong>临时表</strong>(称为 transition tables/转换表)</li>
+</ul>
+<p><strong>外部世界动作</strong>:</p>
+<ul>
+<li>
+<p>我们有时需要在数据库更新时触发外部世界的动作, <strong>触发器不能直接用于实现外部世界的动作，但是</strong>触发器可用于在单独的表中记录<strong>待采取的动作</strong>；</p>
+</li>
+<li>
+<p>设置一个外部进程，反复扫描该表，执行外部世界的动作，并从表中删除已执行的动作。</p>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">-- 定义局部变量</span>
+<span class="k">DECLARE</span>
+<span class="c1">-- 先定义变量, 再使用BEGIN</span>
+<span class="k">BEGIN</span>
+<span class="k">END</span><span class="p">;</span>
+</code></pre></div>
+<hr>
+<h2 id="3-authorization">3. Authorization 授权</h2>
+<div class="admonition info">
+<p class="admonition-title">概念与定义</p>
+<p><strong>安全性</strong> - 防止恶意尝试<strong>窃取</strong>或<strong>修改数据</strong>。</p>
+<p><strong>数据库系统级别</strong></p>
+<ul>
+<li><strong>Authentication (验证)</strong> 和 <strong>authorization (授权)</strong> 机制允许特定用户仅访问<strong>所需数据</strong></li>
+<li>本章其余部分重点关注授权</li>
+</ul>
+<p><strong>操作系统级别</strong></p>
+<ul>
+<li>操作系统超级用户可以对他们想要的数据库做任何事情！需要良好的操作系统级安全性。</li>
+</ul>
+<p><strong>网络级别</strong>：必须使用加密来防止</p>
+<ul>
+<li><strong>窃听</strong>（未经授权读取消息）</li>
+<li><strong>伪装</strong>（假装是授权用户或发送据称来自授权用户的消息）</li>
+</ul>
+</div>
+<h3 id="31-authorization">3.1 Authorization 授权</h3>
+<p>数据库部分的授权形式:</p>
+<ul>
+<li>Read: 只允许 read, 不允许 modify</li>
+<li>Insert: 允许插入新数据, 不允许对现有数据进行更改</li>
+<li>Update: 允许modify, 但是不允许删除</li>
+<li>Delete: 允许删除数据</li>
+</ul>
+<p>修改数据库模式的授权形式: </p>
+<ul>
+<li>Index: 允许创建与删除索引</li>
+<li>Resources: 允许创建新的关系</li>
+<li>alteration: 允许对一个关系中 添加 或 修改 属性</li>
+<li>Drop: 允许删除关系</li>
+</ul>
+<h3 id="32-authorization-and-views">3.2 Authorization and Views 授权和视图</h3>
+<p>用户可以被授予 <strong>视图上的权限</strong>, 而无需被授予视图定义中<strong>所用关系的任何权限</strong></p>
+<p>创建 view 不需要 <strong>resources</strong>权限, 因为没有创造一个真正的关系</p>
+<p><strong>视图的创建者</strong>仅获得那些未超出其已有权限范围的权限。</p>
+<ul>
+<li>例如，如果视图 <em>cust-loan</em> 的创建者在 <em>borrower</em> 和 <em>loan</em> 上仅有读取权限，那么他在 <em>cust-loan</em> 上也仅获得读取权限。</li>
+</ul>
+<h3 id="33-granting-of-privileges">3.3 Granting of Privileges 权限的授予</h3>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/faa75a35a54ef94d9b8d5094.png" data-desc-position="bottom"><img alt="image-20260410214226483" src="../../assets/faa75a35a54ef94d9b8d5094.png"></a></p>
+<ul>
+<li>
+<p>DBA 为数据库管理员</p>
+</li>
+<li>
+<p><strong>权限图</strong> 中的所有边, 必须是源于DBA的path的一部分</p>
+</li>
+<li>如果DBA <strong>撤销授予(revoke grant)</strong> U1</li>
+<li>那么U4 的权限也会被 撤销授予 </li>
+<li>U5 的权限不会被revoke grant, 因为它也被 U2授予了权限</li>
+<li>一定要避免 没有从root出发的 cycles of grants</li>
+</ul>
+<h3 id="34-security-specification-in-sql">3.4 Security Specification in SQL</h3>
+<p><strong>GRANT statement</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">GRANT</span><span class="w"> </span><span class="o">&lt;</span><span class="n">privilege</span><span class="w"> </span><span class="n">list</span><span class="o">&gt;</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">&lt;</span><span class="n">relation</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="k">view</span><span class="w"> </span><span class="n">name</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">TO</span><span class="w"> </span><span class="o">&lt;</span><span class="k">user</span><span class="w"> </span><span class="n">list</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><code>&lt;user list&gt;</code>:</li>
+<li>a user-id</li>
+<li>public, 这允许所有有效用户获得授予的权限<ul>
+<li><code>grant &lt;privilege-list&gt; ON &lt;table&gt; TO PUBLIC;</code></li>
+</ul>
+</li>
+<li>A role</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">授权边界</p>
+<p>视图上授予权限不意味着对底层关系授予任何权限</p>
+<p>权限的授予者 一定已经持有了对具体对象的权限</p>
+</div>
+<p><strong>Privileges in SQL</strong>:</p>
+<ul>
+<li><code>select</code>: 允许对关系的读取, 或者使用视图进行查询的能力</li>
+<li><code>insert</code></li>
+<li><code>update</code></li>
+<li><code>delete</code></li>
+<li><code>references</code>: 当创建关系时, 声明外键的能力</li>
+<li><code>all privileges</code>: 用作所有允许权限的简写形式</li>
+<li><code>with grant option</code>: 允许一个用户将自己的权限授权给其他用户</li>
+<li>例如: <code>grant select on department to U1 with grant option</code></li>
+</ul>
+<p><strong>Roles (角色)</strong>:</p>
+<p>角色允许为某一类用户指定<strong>通用权限</strong>，只需创建相应的“角色”即可一次性完成指定。</p>
+<p>权限可以像授予用户一样授予角色或从角色中撤销；角色可以分配给用户，甚至可以分配给其他角色。</p>
+<div class="highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">role</span><span class="w"> </span><span class="n">instructor</span><span class="p">;</span>
+<span class="k">grant</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">takes</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">instructor</span><span class="p">;</span>
+<span class="k">grant</span><span class="w"> </span><span class="n">dean</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">Amit</span><span class="p">;</span>
+<span class="k">create</span><span class="w"> </span><span class="k">role</span><span class="w"> </span><span class="n">dean</span><span class="p">;</span>
+<span class="k">grant</span><span class="w"> </span><span class="n">instructor</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">dean</span><span class="p">;</span>
+<span class="k">grant</span><span class="w"> </span><span class="n">dean</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">Satoshi</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="35-revoking-authorization-in-sql">3.5 Revoking Authorization in SQL</h3>
+<div class="highlight"><pre><span></span><code><span class="k">REVOKE</span><span class="w"> </span><span class="o">&lt;</span><span class="n">privilege</span><span class="w"> </span><span class="n">list</span><span class="o">&gt;</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="o">&lt;</span><span class="n">relation</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="k">view</span><span class="w"> </span><span class="n">name</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="o">&lt;</span><span class="k">user</span><span class="w"> </span><span class="n">list</span><span class="o">&gt;</span><span class="w"> </span><span class="p">[</span><span class="k">restrict</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">cascade</span><span class="p">]</span>
+
+<span class="c1">-- cascade 表示级联撤销他们给别人的privilege</span>
+<span class="c1">-- restrict 用来防止级联撤销, 但是通常这是默认的, 若需要联级撤销则报错</span>
+</code></pre></div>
+<ul>
+<li>
+<p>若 <code>&lt;revoke-list&gt;</code> 包括 PUBLIC, 那么所有用户丢失这个privilege, 除非他被具体授予</p>
+</li>
+<li>
+<p>若同一个privilege 通过不同的grantee 被授予同一个用户两次, 这个用户在revoke之后仍有这个privilege</p>
+</li>
+</ul>
+<h3 id="36-limiations-of-sql-authorization">3.6 Limiations of SQL Authorization</h3>
+<p>SQL 不支持在 <strong>元组层面</strong> 的授权</p>
+<p>终端用户没有数据库用户ID，他们都被映射到 <strong>同一个数据库用户ID</strong>；</p>
+<hr>
+<h2 id="4-audit-trails">4. Audit Trails 审计跟踪</h2>
+<p><strong>审计跟踪</strong>（Audit trail）是数据库中所有<strong>更改</strong>（插入/删除/更新）的<strong>日志</strong>，其中包含诸如<strong>哪个用户</strong>执行了更改以及<strong>何时</strong>执行了更改等信息。</p>
+<p>用于<strong>追踪错误/欺诈性更新</strong>。</p>
+<p>可以使用<strong>触发器</strong>（triggers）来实现，但许多数据库系统提供了<strong>直接支持</strong></p>
+<div class="highlight"><pre><span></span><code><span class="n">AUDIT</span><span class="w"> </span><span class="o">&lt;</span><span class="n">st</span><span class="o">-</span><span class="n">opt</span><span class="o">&gt;</span><span class="w"> </span><span class="p">[</span><span class="k">BY</span><span class="w"> </span><span class="o">&lt;</span><span class="n">users</span><span class="o">&gt;</span><span class="p">][</span><span class="k">BY</span><span class="w"> </span><span class="n">SEESION</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">ACCESS</span><span class="p">][</span><span class="k">WHENEVER</span><span class="w"> </span><span class="n">SUCCESSFUL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">WHENEVER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">SUCCESSFUL</span><span class="p">]</span>
+</code></pre></div>
+<ul>
+<li>当没有BY <code>&lt;users&gt;</code> 时, 对所有用户审计</li>
+<li>
+<p>BY SESSION 每次对话期间, 相同类型的需审计的SQL语句仅记录一次</p>
+</li>
+<li>
+<p>常用的 <code>&lt;st-opt&gt;</code>: table, view, role, index</p>
+</li>
+<li>取消审计: NOAUDIT...</li>
+<li>审计结果记录在 数据字典表: sys.aud$中, 也可从dba_audit_trail, dba_audit_statement, dba_audit_object 中获取相关情况</li>
+</ul>
+<hr>
+<h2 id="5-embedded-sql-sql">5. Embedded SQL 嵌入式SQL</h2>
+<p>SQL的功能不完备性。（计算，资源...）</p>
+<p>SQL 标准定义了 SQL 在多种编程语言中的嵌入方式，例如 Pascal、PL/I、Fortran、C 和 Cobol。</p>
+<p>嵌入 SQL 查询的语言被称为 <strong>宿主语言 (Host language)</strong>，而在宿主语言中允许的 SQL 结构构成了 <em>嵌入式 SQL</em>。</p>
+<p><strong>EXEC SQL</strong> 语句用于向预处理器标识嵌入式 SQL 请求：</p>
+<ul>
+<li><code>EXEC SQL &lt;嵌入式 SQL 语句&gt; END_EXEC</code></li>
+<li>因语言而异</li>
+</ul>
+<h3 id="51-queryoracle">5.1 Query(Oracle)</h3>
+<div class="highlight"><pre><span></span><code><span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">BEGIN</span><span class="w"> </span><span class="n">DECLARE</span><span class="w"> </span><span class="n">SECTION</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">V_an</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span><span class="w"> </span><span class="n">bn</span><span class="p">[</span><span class="mi">20</span><span class="p">];</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">bal</span><span class="p">;</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">END</span><span class="w"> </span><span class="n">DECLARE</span><span class="w"> </span><span class="n">SECTION</span><span class="p">;</span>
+<span class="c1">// ......</span>
+<span class="n">scanf</span><span class="p">(</span><span class="s">"%s"</span><span class="p">,</span><span class="w"> </span><span class="n">V_an</span><span class="p">);</span><span class="w">   </span><span class="c1">// 读入账号, 然后据此在下面的语句获得bn, bal的值</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">SELECT</span><span class="w"> </span><span class="n">branch_name</span><span class="p">,</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="n">INTO</span><span class="o">:</span><span class="n">bn</span><span class="p">,</span><span class="w"> </span><span class="o">:</span><span class="n">bal</span><span class="w"> </span><span class="n">FROM</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="n">WHERE</span><span class="w"> </span><span class="n">account_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">:</span><span class="n">V_an</span><span class="p">;</span>
+<span class="n">END_EXEC</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%s, %s, %s"</span><span class="p">,</span><span class="w"> </span><span class="n">V_an</span><span class="p">,</span><span class="w"> </span><span class="n">bn</span><span class="p">,</span><span class="w"> </span><span class="n">bal</span><span class="p">);</span>
+</code></pre></div>
+<p><code>:V_an, :bn, :bal</code>是宿主变量, 在宿主语言中使用时不加<code>:</code></p>
+<p>普通的 C 语言变量 SQL 是看不懂的。必须把它们包裹在 <code>EXEC SQL BEGIN DECLARE SECTION</code> 和 <code>END DECLARE SECTION</code> 之间，告诉预处理器：“这几个变量，一会儿 SQL 语句也要用，请给它们开个绿灯。”</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 多行查询</span>
+<span class="c1">// Step1: 指明SQL查询语句, 并且为其声明一个游标</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span>
+<span class="w">    </span><span class="n">DECLARE</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">CURSOR</span><span class="w"> </span><span class="n">FOR</span>
+<span class="w">    </span><span class="n">SELECT</span><span class="w"> </span><span class="n">customer_name</span><span class="p">,</span><span class="w"> </span><span class="n">customer_city</span>
+<span class="w">    </span><span class="n">FROM</span><span class="w"> </span><span class="n">depositor</span><span class="w"> </span><span class="n">D</span><span class="p">,</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="n">A</span>
+<span class="w">    </span><span class="n">WHERE</span><span class="w"> </span><span class="n">D</span><span class="p">.</span><span class="n">customer_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">customer_name</span>
+<span class="n">END_EXEC</span>
+
+<span class="c1">// Step2: 使用OPEN语句, 开始查询</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">OPEN</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">END_EXEC</span>
+
+<span class="c1">// Step3: 使用fetch语句, 将查询结果放入变量</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">FETCH</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">INTO</span><span class="w"> </span><span class="o">:</span><span class="n">cn</span><span class="p">,</span><span class="w"> </span><span class="o">:</span><span class="n">ccity</span><span class="w"> </span><span class="n">END_EXEC</span>
+
+<span class="c1">// Step4: 使用close语句, 使数据库删除暂时的关系</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">CLOSE</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">END_EXEC</span>
+
+<span class="c1">// 上述细节也会随着语言变动</span>
+</code></pre></div>
+<p><strong>游标</strong> 指向查询结果集中的某一行</p>
+<p>需要在C中的循环语句中反复使用<code>fetch</code></p>
+<p><strong>结束标志</strong>: SQLSTATE = '02000', 表示没有数据了</p>
+<h3 id="52-update">5.2 Update</h3>
+<p><strong>单行修改</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">update</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="n">set</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">:</span><span class="n">bal</span>
+</code></pre></div>
+<p><strong>多行修改</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 通过将游标声明为 for update, 可以更新fetch的元组</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">DECLARE</span><span class="w"> </span><span class="n">csr</span><span class="w"> </span><span class="n">CURSOR</span><span class="w"> </span><span class="n">FOR</span>
+<span class="w">    </span><span class="n">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="w">    </span><span class="n">FROM</span><span class="w"> </span><span class="n">account</span>
+<span class="w">    </span><span class="n">WHERE</span><span class="w"> </span><span class="n">branch_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">'</span><span class="n">Perryridge</span><span class="err">'</span>
+<span class="w">    </span><span class="n">FOR</span><span class="w"> </span><span class="n">UPDATE</span><span class="w"> </span><span class="n">OF</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+<span class="w">    </span><span class="p">...</span>
+
+<span class="p">...</span>
+<span class="w">        </span><span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">update</span><span class="w"> </span><span class="n">account</span>
+<span class="w">        </span><span class="n">set</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">        </span><span class="n">where</span><span class="w"> </span><span class="n">CURRENT</span><span class="w"> </span><span class="n">OF</span><span class="w"> </span><span class="n">csr</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><code>where CURRENT OF csr</code> 表示游标指向的那行, 无需复杂的<code>where</code>语句去匹配</li>
+</ul>
+<h2 id="6-dynamic-sql-sql">6. Dynamic SQL 动态SQL</h2>
+<p>允许程序在运行时构建SQL查询语句</p>
+<div class="highlight"><pre><span></span><code><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">sqlprog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"update account</span>
+<span class="w">                 </span><span class="n">set</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.05</span>
+<span class="w">                 </span><span class="n">where</span><span class="w"> </span><span class="n">account_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="s">";</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">PREPARE</span><span class="w"> </span><span class="n">dynprog</span><span class="w"> </span><span class="n">FROM</span><span class="w"> </span><span class="o">:</span><span class="n">sqlprog</span><span class="p">;</span><span class="w">  </span><span class="c1">// 准备预编译语句</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">v_account</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"A_101"</span><span class="p">;</span>
+<span class="p">...</span>
+<span class="n">EXEC</span><span class="w"> </span><span class="n">SQL</span><span class="w"> </span><span class="n">EXECUTE</span><span class="w"> </span><span class="n">dynprog</span><span class="w"> </span><span class="n">USING</span><span class="w"> </span><span class="o">:</span><span class="n">v_account</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>静态 SQL 的局限</strong>：通常我们在 C 语言里写 <code>EXEC SQL SELECT ...</code> 时，SQL 语句是固定的。</li>
+<li><strong>动态 SQL 的优势</strong>：有时候，我们直到程序运行起来（比如用户输入了某些条件后），才知道要执行什么样的查询。动态 SQL 允许我们将 SQL 语句像字符串一样拼接、构建，然后交给数据库执行。</li>
+</ul>
+<p><strong>?</strong>: 它是一个<strong>占位符</strong> (placeholder)，用于在 SQL 程序执行时由 <code>using</code> 子句提供的变量填入具体的值。</p>
+<h2 id="7-odbc">7. ODBC</h2>
+<p>open database connectivity 开放数据库连(ODBC)</p>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/281200401109214e1b1b9a1f.png" data-desc-position="bottom"><img alt="image-20260412213758802" src="../../assets/281200401109214e1b1b9a1f.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/6210eab8e21928d2214d4cf0.png" data-desc-position="bottom"><img alt="image-20260412214226843" src="../../assets/6210eab8e21928d2214d4cf0.png"></a></p>
+<p><strong>(1) ODBC 程序首先分配一个 SQL 环境（SQL environment），然后分配一个数据库连接句柄（database connection handle）。</strong></p>
+<p><strong>(2) 使用 <code>SQLConnect()</code> 打开数据库连接。</strong>
+<strong><code>SQLConnect</code> 的参数：</strong></p>
+<ul>
+<li>
+<p>连接句柄（connection handle），</p>
+</li>
+<li>
+<p>要连接的服务器</p>
+</li>
+<li>
+<p>用户标识符（the user identifier），</p>
+</li>
+<li>
+<p>密码（password）</p>
+</li>
+</ul>
+<p><strong>还必须指定参数类型：</strong></p>
+<ul>
+<li><code>SQL_NTS</code> 表示前一个参数是一个空终止字符串（null terminated string）。</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="../../assets/1e734aa114002e0b75bf93eb.png" data-desc-position="bottom"><img alt="image-20260412215554351" src="../../assets/1e734aa114002e0b75bf93eb.png"></a></p>
+<ul>
+<li><strong>应用程序</strong>位于最顶层，发起请求。</li>
+<li><strong>环境句柄</strong>是全局容器，管理着所有的连接。</li>
+<li><strong>连接句柄</strong>代表与特定数据源的一个会话。一个环境句柄下可以管理多个连接句柄（即同时连接多个数据库）。</li>
+<li><strong>语句句柄</strong>依附于连接句柄。一个连接下可以分配多个语句句柄，用于执行具体的 SQL 命令（如查询、更新）。</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="最后更新">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月5日 22:42:19 CST">2026年12月5日</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚">
+        
+          
+          <a href="../3._Introduction_to_SQL/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 3. Introduction to SQL">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                3. Introduction to SQL
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../6._Entity-Relationship_Model/" class="md-footer__link md-footer__link--next" aria-label="下一页: 6. Entity-Relationship Model">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                6. Entity-Relationship Model
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "navigation.indexes", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/toc.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
