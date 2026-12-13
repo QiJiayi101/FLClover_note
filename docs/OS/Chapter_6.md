@@ -455,7 +455,7 @@ P2{
 - 互斥操作时, wait/signal 位于**同一进程**; 同步操作时则**分处不同进程**
 - 两个相邻 wait 的**顺序至关重要** (同步 wait 应放在互斥 wait 之前); 两个相邻 signal 的顺序无关紧要
 
-### 5.4 Implementation (无忙等待的实现)
+### 5.4 Implementation
 
 必须保证没有两个进程同时在同一信号量上执行 wait/signal 
 
@@ -464,49 +464,74 @@ P2{
 applications 可能在 critical section 中会消耗许多的时间, 所以这不是一个good solution
 
 
->[!example] 盲等版本
+>[!example] 忙等版本
 >![](../assets/40ef77adb5ecc3b73ba19bc3.png)
 
+>[!example] 非忙等版本
+> 每个信号量关联一个**等待队列**:
+> ```C
+>  struct semaphore{
+> 	 value;
+> 	 pointer to a linked-list of PCBs;
+>  }
+> ```
+> Two operations:
+> - `block (sleep)`: 将进程放入相应等待队列
+> - `wakeup`: 从等待队列取出一个进程放入 ready queue
+> 
+> Implementation of wait:
+> ```C
+> wait(S){
+> 	S.value --;
+> 	if(S.value < 0){
+> 		block(P)
+> 	}
+> }
+> ```
+> Implementation of signal:
+> ```C
+> signal(S){
+> 	S.value++;
+> 	if(S.value <= 0){
+> 		wakeup(P);}
+> 	}
+> }
+> ```
+> 
 
-
-每个信号量关联一个**等待队列**, 数据项: `value` (整型) + 指向 PCB 链表的指针。两个基本系统调用:
-- `block (sleep)`: 将进程放入相应等待队列
-- `wakeup`: 从等待队列取出一个进程放入 ready queue
-
-```
-wait (S) {                    signal (S) {
-    S.value--;                    S.value++;
-    if (S.value < 0)              if (S.value <= 0)
-        block(P);  // 入等待队列      wakeup(P);  // 唤醒一个等待进程
-}                             }
-```
-
-> [!tip] 避免丢失唤醒与死锁
+>[!danger]- lost wake-up problem
+>![](../assets/3bee98d0175683be64564fb3.png)
+>假设有两个进程 A 与 B, 其中 A正在critical section工作, B发现`s->count == 0`, 将要执行`sleep()`时发生了一次调度 (此时B还未被加入`waiting queue`), 进程 A开始运行, 运行`wakeup(s)`命令后, `waiting queue`为空, 那么此时就发生了**`lost wake-up problem`** , 即资源空闲, 且有进程在等待, 但是得不到唤醒
 >
-> 实现细节 (xv6 例子):
-> - 仅用 sleep/wakeup 会遭遇 **lost wake-up problem** (进程在 212-213 行之间被唤醒后又睡去, 等一个已经发生过的唤醒)
-> - 把操作放进 spinlock 保护 → 又会产生 **deadlock** (持锁睡眠, 永远睡死)
-> - 正确做法: `sleep(s, &s->lock)` —— 将条件锁传给 sleep, 在进程已标记为 asleep 并入队**之后**再释放锁
+>解决方式 1:
+>![](../assets/e81763b363e753a1a52985fe.png)
+>能够避免lost wake-up problem, 但会产生死锁
+>
+>解决方式 2: 释放自己的锁
+>![](../assets/97321a3b96a81bff75900fe9.png)
 
 ### 5.5 Deadlock and Starvation
 
 - **Deadlock**: 两个或多个进程无限期等待一个只能由等待进程之一引发的事件
 
-	> [!example] 示例
-	>
-	> 例: S、Q 初值均为 1; P0: wait(S); wait(Q); ... P1: wait(Q); wait(S); ... → 可能互相等待
+> [!example]- 示例
+>
+> 例: S、Q 初值均为 1; P0: wait(S); wait(Q); ... P1: wait(Q); wait(S); ... → 可能互相等待
+
 - **Starvation (饥饿/无限期阻塞)**: 进程可能永远不被从其挂起的信号量队列中移除
 
 ## 6. Classical Problems of Synchronization
 
 ### 6.1 Bounded-Buffer Problem
 
-N 个缓冲区, 每个可放一个 item。三个信号量:
+Producer-Consumer 问题: N size 缓冲区, 每个可放一个 item。buffer 为共享资源
+
+考虑互斥 and 同步, 三个信号量:
 - `mutex` = 1 (缓冲区互斥)
 - `full` = 0 (计数满缓冲区)
 - `empty` = N (计数空缓冲区)
 
-```
+```C
 // Producer:                    // Consumer:
 while (true) {                  while (true) {
     // produce an item              wait (full);
@@ -524,17 +549,25 @@ while (true) {                  while (true) {
 - **Readers**: 只读, 不更新
 - **Writers**: 可读可写
 
-要求: 允许多个 reader 同时读; 同一时刻只允许**一个 writer** 访问
+要求: 允许多个 reader 同时读; 同一时刻只允许**一个 writer** 访问, 但是读者优先
+- writer等待时, 如果又来了其它reader, 应该writer等所有reader读完
 
-共享数据: 数据集、`readcount`(初值 0)、`mutex`(初值 1, 保护 readcount 更新)、`wrt`(初值 1)
+Action:
+- Read, Write
 
-```
+共享数据: 
+- 数据集
+- `readcount`(初值 0)
+- `mutex`(初值 1, 保护 readcount 更新)
+- `wrt`(初值 1, 实现对数据集的互斥访问)
+
+```C
 // Writer:                       // Reader:
 while (true) {                   while (true) {
     wait (wrt);                      wait (mutex);
     // writing is performed          readcount++;
-    signal (wrt);                    if (readcount == 1) wait (wrt);  // 第一个读者锁写
-}                                       signal (mutex);
+    signal (wrt);                    if (readcount == 1) wait (wrt);// 第一个读者锁写
+}                                    signal (mutex);
                                     // reading is performed
                                     wait (mutex);
                                     readcount--;
@@ -545,9 +578,13 @@ while (true) {                   while (true) {
 
 ### 6.3 Dining-Philosophers Problem (哲学家进餐)
 
-5 位哲学家围坐, 5 根筷子; 共享数据: `semaphore chopstick[5]` 初始化为 1
+5 位哲学家围坐, 5 根筷子, 左右两根筷子都拿起来, 才能进行吃饭
 
-```
+共享数据: `semaphore chopstick[5]` 初始化为 1
+
+![](../assets/7f2724e20234dd28cec3bf8c.png)
+
+```C
 // Philosopher i:
 while (true) {
     wait (chopstick[i]);
@@ -572,9 +609,13 @@ while (true) {
 
 ## 7. Monitors
 
-**Monitor (管程)**: 一种**高层抽象**, 为进程同步提供方便有效的机制; **任一时刻只有一个进程能在 monitor 内活动** (其他进程可在 monitor 内睡眠)
+**Monitor (管程)**: 一种**高层抽象**, 为进程同步提供方便有效的机制
 
-```
+**任一时刻只有一个进程能在 monitor 内活动** (其他进程可在 monitor 内睡眠)
+
+![](../assets/1c4dd26f51691af6c325b3c8.png)
+
+```C
 monitor monitor-name {
     // shared variable declarations
     procedure P1 (...) { ... }
@@ -589,91 +630,13 @@ monitor monitor-name {
 条件变量 `condition x, y;`, 两种操作:
 - `x.wait()`: 调用该操作的进程被**挂起**
 - `x.signal()`: **恢复**一个 (若有) 调用过 `x.wait()` 的进程
-
+![675](../assets/3672f7b594176dfa29b00612.png)
 ### 7.2 Solution to Dining Philosophers (Monitor 版)
 
-monitor DP: `state[5]` (THINKING/HUNGRY/EATING)、`condition self[5]`
+![](../assets/ecd8bc49fc4fd989c6ad6e9d.png)
 
-- `pickup(i)`: 置 HUNGRY → `test(i)` → 若仍未 EATING 则 `self[i].wait`
-- `putdown(i)`: 置 THINKING → test 左右邻居
-- `test(i)`: 左右邻居都不在吃且自己 HUNGRY → 置 EATING 并 `self[i].signal()`
-
-哲学家调用序列: `dp.pickup(i)` → EAT → `dp.putdown(i)`
+- `test`: 测试哲学家 i, 能否eating
 
 > [!warning] 仍然可能饥饿
 >
 > 注: 当左右哲学家持续进餐时, self[i] 仍可能饥饿
-
-## 8. Synchronization Examples
-
-- **Solaris**: adaptive mutexes 保护短代码段的数据; 较长代码用 condition variables 和 readers-writers locks; turnstiles 对等待线程排序
-- **Windows XP**: 单处理器用中断屏蔽保护全局资源; 多处理器用 spinlocks; dispatcher objects 可用作 mutex/semaphore, 也可提供 events (类似条件变量)
-- **Linux**: 短临界区用关中断实现; 提供 semaphores 和 spin locks
-- **Pthreads**: OS 无关, 提供 mutex locks、condition variables; 非可移植扩展包括 read-write locks、spin locks
-	- 例: `pthread_mutex_lock(&mutex)` / `pthread_mutex_unlock(&mutex)`; `pthread_cond_wait(&count_nonzero, &count_lock)` / `pthread_cond_signal(&count_nonzero)`
-
-## 9. Atomic Transactions
-
-### 9.1 System Model
-
-**事务 (Transaction)**: 执行单一逻辑功能的指令/操作集合, 保证操作作为**单一逻辑工作单元**发生 —— 要么全部发生, 要么完全不发生
-
-- 与数据库系统相关; 挑战在于系统故障时仍保证 **atomicity**
-- 事务是一系列 read/write 操作, 以 **commit** (成功) 或 **abort** (失败) 结束
-- 被中止的事务必须 **rolled back (回滚)** 以撤销其已做的更改
-
-### 9.2 Types of Storage Media
-
-- **Volatile storage (易失)**: 系统崩溃后信息丢失 —— 主存、cache
-- **Nonvolatile storage (非易失)**: 通常能挺过崩溃 —— 磁盘、磁带
-- **Stable storage (稳定存储)**: 信息永不丢失 —— 实际不可能, 通过复制/RAID 近似
-
-目标: 在故障导致易失存储信息丢失的情况下保证事务原子性
-
-### 9.3 Log-Based Recovery
-
-**write-ahead logging (先写日志)**: 将事务的所有修改记录到稳定存储的日志中, 每条日志记录: 事务名、数据项名、旧值、新值
-- `<T_i starts>`: 事务 Ti 开始时写入
-- `<T_i commits>`: Ti 提交时写入
-- 日志记录必须在数据操作**之前**到达稳定存储
-
-恢复算法 (处理易失内存错误):
-- **undo(T_i)**: 用旧值恢复 Ti 更新的所有数据
-- **redo(T_i)**: 将 Ti 的数据设置为新值
-- undo/redo 必须**幂等 (idempotent)**: 多次执行与一次执行效果相同
-- 系统故障后: 日志有 starts 无 commits → undo; 两者都有 → redo
-
-### 9.4 Checkpoints
-
-日志可能很长, 恢复耗时。**Checkpoint** 方案:
-1. 将易失存储中的所有日志记录输出到稳定存储
-2. 将所有修改过的数据从易失存储输出到稳定存储
-3. 向日志输出一条 `<checkpoint>` 记录
-
-恢复时只需考虑: 最近 checkpoint 之前开始执行的 Ti 及其之后的所有事务
-
-### 9.5 Concurrent Atomic Transactions
-
-并发事务必须等价于串行执行 —— **serializability (可串行化)**; 全放临界区太低效, 用 **concurrency-control 算法**提供可串行化
-
-**Serializability**:
-- N 个事务的执行顺序称为 **schedule (调度)**; 原子执行的顺序为串行调度, N 个事务有 N! 种有效串行调度
-- **冲突**: 两操作访问同一数据项且至少一个是写
-- 若通过**交换不冲突的操作**能把调度 S 变成串行调度 S', 则 S 是 **conflict serializable (冲突可串行化)** 的
-
-**Locking Protocol**:
-- **Shared (S, 共享锁)**: Ti 对 Q 持 S 锁 → 可读不可写
-- **Exclusive (X, 排他锁)**: Ti 对 Q 持 X 锁 → 可读可写
-- 锁已被持有则新请求须等待 (类似 readers-writers)
-
-**Two-Phase Locking Protocol (两阶段锁, 2PL)**:
-- **Growing phase**: 获取锁; **Shrinking phase**: 释放锁
-- 通常保证冲突可串行化, 但**不能防止死锁**
-
-**Timestamp-based Protocols (时间戳排序)**:
-- 事务进入系统前分配时间戳 TS(T_i), 时间戳决定可串行化顺序
-- 数据项 Q 两个时间戳: W-timestamp(Q) (成功写 Q 的最大时间戳)、R-timestamp(Q) (成功读 Q 的最大时间戳)
-- Ti 执行 read(Q): 若 TS(T_i) < W-timestamp(Q) (要读已被覆盖的值) → 拒绝并回滚; 否则执行并更新 R-timestamp
-- Ti 执行 write(Q): 若 TS(T_i) < R-timestamp(Q) 或 TS(T_i) < W-timestamp(Q) → 拒绝并回滚; 否则执行
-- 被回滚的事务赋予**新时间戳**并重启
-- 保证冲突可串行化且**无死锁**

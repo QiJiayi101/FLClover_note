@@ -40,151 +40,151 @@
   "notes": [
     {
       "source": "ADS/lecture 1 AVL and Splay Tree.md",
-      "target": "ADS/lecture 1 AVL and Splay Tree.md",
+      "target": "ADS/lecture_1_AVL_and_Splay_Tree.md",
       "course": "ADS",
       "title": "lecture 1 AVL and Splay Tree"
     },
     {
       "source": "ADS/lecture 2 Red-Black and B+Tree.md",
-      "target": "ADS/lecture 2 Red-Black and B+Tree.md",
+      "target": "ADS/lecture_2_Red-Black_and_B+Tree.md",
       "course": "ADS",
       "title": "lecture 2 Red-Black and B+Tree"
     },
     {
       "source": "ADS/lecture 3 倒排索引.md",
-      "target": "ADS/lecture 3 倒排索引.md",
+      "target": "ADS/lecture_3_倒排索引.md",
       "course": "ADS",
       "title": "lecture 3 倒排索引"
     },
     {
       "source": "ADS/lecture 4 左势堆和斜堆.md",
-      "target": "ADS/lecture 4 左势堆和斜堆.md",
+      "target": "ADS/lecture_4_左势堆和斜堆.md",
       "course": "ADS",
       "title": "lecture 4 左势堆和斜堆"
     },
     {
       "source": "ADS/Lecture 5 Binomial Queue.md",
-      "target": "ADS/Lecture 5 Binomial Queue.md",
+      "target": "ADS/Lecture_5_Binomial_Queue.md",
       "course": "ADS",
       "title": "Lecture 5 Binomial Queue"
     },
     {
       "source": "ADS/lecture 6 Backtracking.md",
-      "target": "ADS/lecture 6 Backtracking.md",
+      "target": "ADS/lecture_6_Backtracking.md",
       "course": "ADS",
       "title": "lecture 6 Backtracking"
     },
     {
       "source": "ADS/Lecture 7 Divide and Conquer.md",
-      "target": "ADS/Lecture 7 Divide and Conquer.md",
+      "target": "ADS/Lecture_7_Divide_and_Conquer.md",
       "course": "ADS",
       "title": "Lecture 7 Divide and Conquer"
     },
     {
       "source": "ADS/Lecture 8 Dynamic Programming.md",
-      "target": "ADS/Lecture 8 Dynamic Programming.md",
+      "target": "ADS/Lecture_8_Dynamic_Programming.md",
       "course": "ADS",
       "title": "Lecture 8 Dynamic Programming"
     },
     {
       "source": "ADS/Lecture 9 Greedy.md",
-      "target": "ADS/Lecture 9 Greedy.md",
+      "target": "ADS/Lecture_9_Greedy.md",
       "course": "ADS",
       "title": "Lecture 9 Greedy"
     },
     {
       "source": "ADS/lecture 10 NP-completement.md",
-      "target": "ADS/lecture 10 NP-completement.md",
+      "target": "ADS/lecture_10_NP-completement.md",
       "course": "ADS",
       "title": "lecture 10 NP-completement"
     },
     {
       "source": "ADS/lecture 11 近似算法.md",
-      "target": "ADS/lecture 11 近似算法.md",
+      "target": "ADS/lecture_11_近似算法.md",
       "course": "ADS",
       "title": "lecture 11 近似算法"
     },
     {
       "source": "ADS/lecture 12 Local Search.md",
-      "target": "ADS/lecture 12 Local Search.md",
+      "target": "ADS/lecture_12_Local_Search.md",
       "course": "ADS",
       "title": "lecture 12 Local Search"
     },
     {
       "source": "ADS/lecture 13 随机算法.md",
-      "target": "ADS/lecture 13 随机算法.md",
+      "target": "ADS/lecture_13_随机算法.md",
       "course": "ADS",
       "title": "lecture 13 随机算法"
     },
     {
       "source": "ADS/lecture 14 并行算法.md",
-      "target": "ADS/lecture 14 并行算法.md",
+      "target": "ADS/lecture_14_并行算法.md",
       "course": "ADS",
       "title": "lecture 14 并行算法"
     },
     {
       "source": "ADS/lecture 15 外部排序.md",
-      "target": "ADS/lecture 15 外部排序.md",
+      "target": "ADS/lecture_15_外部排序.md",
       "course": "ADS",
       "title": "lecture 15 外部排序"
     },
     {
       "source": "计算机系统原理/chapter 1 计算机抽象以及相关技术.md",
-      "target": "计算机系统原理/chapter 1 计算机抽象以及相关技术.md",
+      "target": "计算机系统原理/chapter_1_计算机抽象以及相关技术.md",
       "course": "计算机系统原理",
       "title": "chapter 1 计算机抽象以及相关技术"
     },
     {
       "source": "计算机系统原理/chapter 2 Instructions.md",
-      "target": "计算机系统原理/chapter 2 Instructions.md",
+      "target": "计算机系统原理/chapter_2_Instructions.md",
       "course": "计算机系统原理",
       "title": "chapter 2 Instructions"
     },
     {
       "source": "计算机系统原理/chapter 3 Arithmetic for Computers.md",
-      "target": "计算机系统原理/chapter 3 Arithmetic for Computers.md",
+      "target": "计算机系统原理/chapter_3_Arithmetic_for_Computers.md",
       "course": "计算机系统原理",
       "title": "chapter 3 Arithmetic for Computers"
     },
     {
       "source": "计算机系统原理/chapter 4 Processor.md",
-      "target": "计算机系统原理/chapter 4 Processor.md",
+      "target": "计算机系统原理/chapter_4_Processor.md",
       "course": "计算机系统原理",
       "title": "chapter 4 Processor"
     },
     {
       "source": "计算机系统原理/chapter 5 开发存储器层次结构.md",
-      "target": "计算机系统原理/chapter 5 开发存储器层次结构.md",
+      "target": "计算机系统原理/chapter_5_开发存储器层次结构.md",
       "course": "计算机系统原理",
       "title": "chapter 5 开发存储器层次结构"
     },
     {
       "source": "计算机系统原理/chapter 6 输入输出系统.md",
-      "target": "计算机系统原理/chapter 6 输入输出系统.md",
+      "target": "计算机系统原理/chapter_6_输入输出系统.md",
       "course": "计算机系统原理",
       "title": "chapter 6 输入输出系统"
     },
     {
       "source": "CN/Chapter 1.md",
-      "target": "CN/Chapter 1.md",
+      "target": "CN/Chapter_1.md",
       "course": "CN",
       "title": "Chapter 1"
     },
     {
       "source": "CN/Chapter 2.md",
-      "target": "CN/Chapter 2.md",
+      "target": "CN/Chapter_2.md",
       "course": "CN",
       "title": "Chapter 2"
     },
     {
       "source": "CN/Chapter 3.md",
-      "target": "CN/Chapter 3.md",
+      "target": "CN/Chapter_3.md",
       "course": "CN",
       "title": "Chapter 3"
     },
     {
       "source": "CN/Chapter 4.md",
-      "target": "CN/Chapter 4.md",
+      "target": "CN/Chapter_4.md",
       "course": "CN",
       "title": "Chapter 4"
     },
@@ -220,127 +220,127 @@
     },
     {
       "source": "OS/0. 课程要求.md",
-      "target": "OS/0. 课程要求.md",
+      "target": "OS/0._课程要求.md",
       "course": "OS",
       "title": "0. 课程要求"
     },
     {
       "source": "OS/1. introduction.md",
-      "target": "OS/1. introduction.md",
+      "target": "OS/1._introduction.md",
       "course": "OS",
       "title": "1. introduction"
     },
     {
       "source": "OS/Chapter 2.md",
-      "target": "OS/Chapter 2.md",
+      "target": "OS/Chapter_2.md",
       "course": "OS",
       "title": "Chapter 2"
     },
     {
       "source": "OS/Chapter 3.md",
-      "target": "OS/Chapter 3.md",
+      "target": "OS/Chapter_3.md",
       "course": "OS",
       "title": "Chapter 3"
     },
     {
       "source": "OS/Chapter 4.md",
-      "target": "OS/Chapter 4.md",
+      "target": "OS/Chapter_4.md",
       "course": "OS",
       "title": "Chapter 4"
     },
     {
       "source": "OS/Chapter 5.md",
-      "target": "OS/Chapter 5.md",
+      "target": "OS/Chapter_5.md",
       "course": "OS",
       "title": "Chapter 5"
     },
     {
       "source": "OS/Chapter 6.md",
-      "target": "OS/Chapter 6.md",
+      "target": "OS/Chapter_6.md",
       "course": "OS",
       "title": "Chapter 6"
     },
     {
       "source": "OS/Chapter 7.md",
-      "target": "OS/Chapter 7.md",
+      "target": "OS/Chapter_7.md",
       "course": "OS",
       "title": "Chapter 7"
     },
     {
       "source": "数据库系统 DS/docs/1. 数据库介绍.md",
-      "target": "DS/1. 数据库介绍.md",
+      "target": "DS/1._数据库介绍.md",
       "course": "DS",
       "title": "1. 数据库介绍"
     },
     {
       "source": "数据库系统 DS/docs/2. Relational Model.md",
-      "target": "DS/2. Relational Model.md",
+      "target": "DS/2._Relational_Model.md",
       "course": "DS",
       "title": "2. Relational Model"
     },
     {
       "source": "数据库系统 DS/docs/3. Introduction to SQL.md",
-      "target": "DS/3. Introduction to SQL.md",
+      "target": "DS/3._Introduction_to_SQL.md",
       "course": "DS",
       "title": "3. Introduction to SQL"
     },
     {
       "source": "数据库系统 DS/docs/4. Intermediate SQL.md",
-      "target": "DS/4. Intermediate SQL.md",
+      "target": "DS/4._Intermediate_SQL.md",
       "course": "DS",
       "title": "4. Intermediate SQL"
     },
     {
       "source": "数据库系统 DS/docs/6. Entity-Relationship Model.md",
-      "target": "DS/6. Entity-Relationship Model.md",
+      "target": "DS/6._Entity-Relationship_Model.md",
       "course": "DS",
       "title": "6. Entity-Relationship Model"
     },
     {
       "source": "数据库系统 DS/docs/7. Relational Database Design.md",
-      "target": "DS/7. Relational Database Design.md",
+      "target": "DS/7._Relational_Database_Design.md",
       "course": "DS",
       "title": "7. Relational Database Design"
     },
     {
       "source": "数据库系统 DS/docs/12. 物理存储系统&13. 数据存储结构.md",
-      "target": "DS/12. 物理存储系统&13. 数据存储结构.md",
+      "target": "DS/12._物理存储系统&13._数据存储结构.md",
       "course": "DS",
       "title": "12. 物理存储系统&13. 数据存储结构"
     },
     {
       "source": "数据库系统 DS/docs/14. 索引.md",
-      "target": "DS/14. 索引.md",
+      "target": "DS/14._索引.md",
       "course": "DS",
       "title": "14. 索引"
     },
     {
       "source": "数据库系统 DS/docs/15. 查询过程.md",
-      "target": "DS/15. 查询过程.md",
+      "target": "DS/15._查询过程.md",
       "course": "DS",
       "title": "15. 查询过程"
     },
     {
       "source": "数据库系统 DS/docs/16. 查询优化.md",
-      "target": "DS/16. 查询优化.md",
+      "target": "DS/16._查询优化.md",
       "course": "DS",
       "title": "16. 查询优化"
     },
     {
       "source": "数据库系统 DS/docs/17. 事务.md",
-      "target": "DS/17. 事务.md",
+      "target": "DS/17._事务.md",
       "course": "DS",
       "title": "17. 事务"
     },
     {
       "source": "数据库系统 DS/docs/18. 并发控制.md",
-      "target": "DS/18. 并发控制.md",
+      "target": "DS/18._并发控制.md",
       "course": "DS",
       "title": "18. 并发控制"
     },
     {
       "source": "数据库系统 DS/docs/19. 恢复系统.md",
-      "target": "DS/19. 恢复系统.md",
+      "target": "DS/19._恢复系统.md",
       "course": "DS",
       "title": "19. 恢复系统"
     },

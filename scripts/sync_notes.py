@@ -63,6 +63,11 @@ def sync(root):
     manifest = json.loads((root/'publish-manifest.json').read_text(encoding='utf-8'))
     notes = manifest['notes']
     docs = root/'docs'
+    source_targets={(root/n['source']).resolve(): n['target'] for n in notes}
+    targets={n['target']: n['target'] for n in notes}
+    targets.update({n['target'].replace('_',' '): n['target'] for n in notes})
+    if any(' ' in n['target'] for n in notes):
+        raise RuntimeError('Publication targets must use underscores instead of spaces.')
     expected_count = len(notes)
     present = [n for n in notes if (root/n['source']).is_file()]
     if not present:
@@ -134,6 +139,18 @@ def sync(root):
             text=re.sub(r'!\[([^\]]*)\]\((<[^>]+>|(?:\\.|[^)\n])+)\)',standard,text)
             def html(m):return m[1]+image_url(m[2])+m[3]
             text=re.sub(r'(<img\b[^>]*\bsrc=[\"\x27])([^\"\x27]+)([\"\x27])',html,text,flags=re.I)
+            def note_link(m):
+                raw=m[2]
+                if re.match(r'^(?:[a-z]+:|//|#)',raw,re.I):return m[0]
+                clean,separator,fragment=unquote(raw.strip('<>')).partition('#')
+                target=source_targets.get((source.parent/clean).resolve())
+                if target is None:
+                    relative=os.path.normpath(str(Path(note['target']).parent/clean)).replace('\\','/')
+                    target=targets.get(relative)
+                if target is None:return m[0]
+                link=quote(os.path.relpath(docs/target,destination.parent).replace('\\','/'),safe='/')
+                return '['+m[1]+']('+link+(separator+fragment if separator else '')+')'
+            text=re.sub(r'(?<!!)\[([^\]]*)\]\((<[^>]+>|[^)\n]+)\)',note_link,text)
             return re.sub(r'!\[\[([^\]]+)\]\]',wiki,text)
         text=normalize_math(source.read_text(encoding='utf-8-sig'))
         parts=[];offset=0
@@ -142,7 +159,7 @@ def sync(root):
         parts.append(transform(text[offset:]))
         planned[destination]=''.join(parts).encode('utf-8')
     if errors: raise RuntimeError('Attachment validation failed; no files written:\n'+'\n'.join(errors))
-    home=['# 课程笔记','','课程知识点、学习记录与复习索引。','','| 课程 | 内容概览 | 篇数 |','| --- | --- | ---: |']
+    home=['# 课程笔记','','像一只🐖一样吃吃睡睡🧠糊涂','','| 课程 | 内容概览 | 篇数 |','| --- | --- | ---: |']
     for course in manifest['courses']:
         selected=[n for n in notes if n['course']==course['directory']]
         overview=['# '+course['title'],'',course['description'],'',f'当前收录 **{len(selected)} 篇**笔记。','','## 章节目录','']

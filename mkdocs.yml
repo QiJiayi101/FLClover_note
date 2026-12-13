@@ -1,7 +1,7 @@
 site_name: QiJiayi 的课程笔记
-site_url: https://qijiayi101.github.io/QiJiayi-s-notes/
-repo_url: https://github.com/QiJiayi101/QiJiayi-s-notes
-repo_name: QiJiayi101/QiJiayi-s-notes
+site_url: https://qijiayi101.github.io/FLClover_note/
+repo_url: https://github.com/QiJiayi101/FLClover_note
+repo_name: QiJiayi101/FLClover_note
 edit_uri: edit/master/docs/
 docs_dir: docs
 remote_branch: gh-pages
@@ -50,6 +50,7 @@ plugins:
     locale: zh
     enable_creation_date: false
     enable_git_follow: true
+    enable_parallel_processing: false
     fallback_to_build_date: false
 hooks:
 - hooks/sync_notes.py
@@ -64,35 +65,35 @@ nav:
 - 首页: index.md
 - ADS:
   - ADS/index.md
-  - lecture 1 AVL and Splay Tree: ADS/lecture 1 AVL and Splay Tree.md
-  - lecture 2 Red-Black and B+Tree: ADS/lecture 2 Red-Black and B+Tree.md
-  - lecture 3 倒排索引: ADS/lecture 3 倒排索引.md
-  - lecture 4 左势堆和斜堆: ADS/lecture 4 左势堆和斜堆.md
-  - Lecture 5 Binomial Queue: ADS/Lecture 5 Binomial Queue.md
-  - lecture 6 Backtracking: ADS/lecture 6 Backtracking.md
-  - Lecture 7 Divide and Conquer: ADS/Lecture 7 Divide and Conquer.md
-  - Lecture 8 Dynamic Programming: ADS/Lecture 8 Dynamic Programming.md
-  - Lecture 9 Greedy: ADS/Lecture 9 Greedy.md
-  - lecture 10 NP-completement: ADS/lecture 10 NP-completement.md
-  - lecture 11 近似算法: ADS/lecture 11 近似算法.md
-  - lecture 12 Local Search: ADS/lecture 12 Local Search.md
-  - lecture 13 随机算法: ADS/lecture 13 随机算法.md
-  - lecture 14 并行算法: ADS/lecture 14 并行算法.md
-  - lecture 15 外部排序: ADS/lecture 15 外部排序.md
+  - lecture 1 AVL and Splay Tree: ADS/lecture_1_AVL_and_Splay_Tree.md
+  - lecture 2 Red-Black and B+Tree: ADS/lecture_2_Red-Black_and_B+Tree.md
+  - lecture 3 倒排索引: ADS/lecture_3_倒排索引.md
+  - lecture 4 左势堆和斜堆: ADS/lecture_4_左势堆和斜堆.md
+  - Lecture 5 Binomial Queue: ADS/Lecture_5_Binomial_Queue.md
+  - lecture 6 Backtracking: ADS/lecture_6_Backtracking.md
+  - Lecture 7 Divide and Conquer: ADS/Lecture_7_Divide_and_Conquer.md
+  - Lecture 8 Dynamic Programming: ADS/Lecture_8_Dynamic_Programming.md
+  - Lecture 9 Greedy: ADS/Lecture_9_Greedy.md
+  - lecture 10 NP-completement: ADS/lecture_10_NP-completement.md
+  - lecture 11 近似算法: ADS/lecture_11_近似算法.md
+  - lecture 12 Local Search: ADS/lecture_12_Local_Search.md
+  - lecture 13 随机算法: ADS/lecture_13_随机算法.md
+  - lecture 14 并行算法: ADS/lecture_14_并行算法.md
+  - lecture 15 外部排序: ADS/lecture_15_外部排序.md
 - 计算机系统原理:
   - 计算机系统原理/index.md
-  - chapter 1 计算机抽象以及相关技术: 计算机系统原理/chapter 1 计算机抽象以及相关技术.md
-  - chapter 2 Instructions: 计算机系统原理/chapter 2 Instructions.md
-  - chapter 3 Arithmetic for Computers: 计算机系统原理/chapter 3 Arithmetic for Computers.md
-  - chapter 4 Processor: 计算机系统原理/chapter 4 Processor.md
-  - chapter 5 开发存储器层次结构: 计算机系统原理/chapter 5 开发存储器层次结构.md
-  - chapter 6 输入输出系统: 计算机系统原理/chapter 6 输入输出系统.md
+  - chapter 1 计算机抽象以及相关技术: 计算机系统原理/chapter_1_计算机抽象以及相关技术.md
+  - chapter 2 Instructions: 计算机系统原理/chapter_2_Instructions.md
+  - chapter 3 Arithmetic for Computers: 计算机系统原理/chapter_3_Arithmetic_for_Computers.md
+  - chapter 4 Processor: 计算机系统原理/chapter_4_Processor.md
+  - chapter 5 开发存储器层次结构: 计算机系统原理/chapter_5_开发存储器层次结构.md
+  - chapter 6 输入输出系统: 计算机系统原理/chapter_6_输入输出系统.md
 - CN:
   - CN/index.md
-  - Chapter 1: CN/Chapter 1.md
-  - Chapter 2: CN/Chapter 2.md
-  - Chapter 3: CN/Chapter 3.md
-  - Chapter 4: CN/Chapter 4.md
+  - Chapter 1: CN/Chapter_1.md
+  - Chapter 2: CN/Chapter_2.md
+  - Chapter 3: CN/Chapter_3.md
+  - Chapter 4: CN/Chapter_4.md
 - Cpp:
   - Cpp/index.md
   - C++笔记: Cpp/C++笔记.md
@@ -102,29 +103,29 @@ nav:
   - 常量: Cpp/常量.md
 - OS:
   - OS/index.md
-  - 0. 课程要求: OS/0. 课程要求.md
-  - 1. introduction: OS/1. introduction.md
-  - Chapter 2: OS/Chapter 2.md
-  - Chapter 3: OS/Chapter 3.md
-  - Chapter 4: OS/Chapter 4.md
-  - Chapter 5: OS/Chapter 5.md
-  - Chapter 6: OS/Chapter 6.md
-  - Chapter 7: OS/Chapter 7.md
+  - 0. 课程要求: OS/0._课程要求.md
+  - 1. introduction: OS/1._introduction.md
+  - Chapter 2: OS/Chapter_2.md
+  - Chapter 3: OS/Chapter_3.md
+  - Chapter 4: OS/Chapter_4.md
+  - Chapter 5: OS/Chapter_5.md
+  - Chapter 6: OS/Chapter_6.md
+  - Chapter 7: OS/Chapter_7.md
 - 数据库系统 DS:
   - DS/index.md
-  - 1. 数据库介绍: DS/1. 数据库介绍.md
-  - 2. Relational Model: DS/2. Relational Model.md
-  - 3. Introduction to SQL: DS/3. Introduction to SQL.md
-  - 4. Intermediate SQL: DS/4. Intermediate SQL.md
-  - 6. Entity-Relationship Model: DS/6. Entity-Relationship Model.md
-  - 7. Relational Database Design: DS/7. Relational Database Design.md
-  - 12. 物理存储系统&13. 数据存储结构: DS/12. 物理存储系统&13. 数据存储结构.md
-  - 14. 索引: DS/14. 索引.md
-  - 15. 查询过程: DS/15. 查询过程.md
-  - 16. 查询优化: DS/16. 查询优化.md
-  - 17. 事务: DS/17. 事务.md
-  - 18. 并发控制: DS/18. 并发控制.md
-  - 19. 恢复系统: DS/19. 恢复系统.md
+  - 1. 数据库介绍: DS/1._数据库介绍.md
+  - 2. Relational Model: DS/2._Relational_Model.md
+  - 3. Introduction to SQL: DS/3._Introduction_to_SQL.md
+  - 4. Intermediate SQL: DS/4._Intermediate_SQL.md
+  - 6. Entity-Relationship Model: DS/6._Entity-Relationship_Model.md
+  - 7. Relational Database Design: DS/7._Relational_Database_Design.md
+  - 12. 物理存储系统&13. 数据存储结构: DS/12._物理存储系统&13._数据存储结构.md
+  - 14. 索引: DS/14._索引.md
+  - 15. 查询过程: DS/15._查询过程.md
+  - 16. 查询优化: DS/16._查询优化.md
+  - 17. 事务: DS/17._事务.md
+  - 18. 并发控制: DS/18._并发控制.md
+  - 19. 恢复系统: DS/19._恢复系统.md
 - 图像信息处理:
   - 图像信息处理/index.md
   - dip_note: 图像信息处理/dip_note.md
